@@ -20,7 +20,7 @@ import {
   updateDoc,
   writeBatch,
 } from 'firebase/firestore';
-import { auth, authSecondaire, db, viderMemoireLocaleEtRedemarrer } from '../firebase.js';
+import { auth, connexionAPart, db, viderMemoireLocaleEtRedemarrer } from '../firebase.js';
 import { cheminNom, cheminUtilisateur } from '../donnees/chemins.js';
 import {
   codeValide,
@@ -134,8 +134,9 @@ function idProfil(prenom, nom) {
   return identifiantProfil(prenom, nom);
 }
 
+/** Fiche de connexion, lue directement sur le serveur (connexion à part, sans copie locale). */
 async function lireFiche(id) {
-  const fiche = await getDocFromServer(doc(db, cheminNom(id)));
+  const fiche = await getDocFromServer(doc(connexionAPart().db, cheminNom(id)));
   return fiche.exists() ? fiche.data() : null;
 }
 
@@ -150,22 +151,15 @@ export function creerProfil({ prenom, nom, code, question, reponse }) {
     if (await lireFiche(id)) throw new ErreurCompte('nom-pris');
 
     const suffixe = nouveauSuffixe();
-    // 1. Compte de secours (réponse secrète), puis 2. compte principal (code), qui reste connecté.
-    const secours = await createUserWithEmailAndPassword(
-      auth,
-      emailSecours(id, suffixe),
-      motDePasseReponse(id, reponse),
-    );
-    const principal = await createUserWithEmailAndPassword(
-      auth,
-      emailPrincipal(id, suffixe),
-      motDePasseCode(id, code),
-    );
+    const { auth: aPart, db: basePart } = connexionAPart();
+    // 1. Compte de secours (réponse secrète), puis 2. compte principal (code), dans la connexion à part.
+    const secours = await createUserWithEmailAndPassword(aPart, emailSecours(id, suffixe), motDePasseReponse(id, reponse));
+    const principal = await createUserWithEmailAndPassword(aPart, emailPrincipal(id, suffixe), motDePasseCode(id, code));
     await updateProfile(principal.user, { displayName: affiche });
 
     // 3. Fiche de connexion, puis profil (les règles vérifient la fiche pour autoriser le profil).
     try {
-      await setDoc(doc(db, cheminNom(id)), {
+      await setDoc(doc(basePart, cheminNom(id)), {
         nom: affiche,
         prenom: nettoyerNom(prenom),
         nomFamille: nettoyerNom(nom),
@@ -177,15 +171,18 @@ export function creerProfil({ prenom, nom, code, question, reponse }) {
         creeLe: serverTimestamp(),
       });
     } catch (e) {
-      await signOut(auth);
+      await signOut(aPart);
       throw e?.code === 'permission-denied' ? new ErreurCompte('nom-pris') : e;
     }
-    await setDoc(doc(db, cheminUtilisateur(id)), {
+    await setDoc(doc(basePart, cheminUtilisateur(id)), {
       nom: affiche,
       prenom: nettoyerNom(prenom),
       nomFamille: nettoyerNom(nom),
       creeLe: serverTimestamp(),
     });
+    await signOut(aPart);
+    // 4. L'appli se connecte une seule fois, avec le compte principal.
+    await signInWithEmailAndPassword(auth, emailPrincipal(id, suffixe), motDePasseCode(id, code));
     memoriserNom(prenom, nom);
   });
 }
@@ -232,23 +229,27 @@ export function changerCodeAvecReponse({ prenom, nom, reponse, nouveauCode }) {
     verifierBlocage('secours', id);
     const fiche = await lireFiche(id);
     if (!fiche) throw new ErreurCompte('nom-inconnu');
-    const refFiche = doc(db, cheminNom(id));
+    const { auth: aPart, db: basePart } = connexionAPart();
+    const refFiche = doc(basePart, cheminNom(id));
 
     try {
-      await signInWithEmailAndPassword(auth, fiche.secoursEmail, motDePasseReponse(id, reponse));
+      await signInWithEmailAndPassword(aPart, fiche.secoursEmail, motDePasseReponse(id, reponse));
     } catch (e) {
       if (estMauvaisIdentifiant(e)) throw noterEchec('secours', id, 'reponse-fausse');
       throw e;
     }
     ecrireBlocage('secours', id, null);
 
-    // Connecté avec le compte de secours : on annonce le nouveau compte principal…
+    // Connecté (à part) avec le compte de secours : on annonce le nouveau compte principal…
     const nouvelEmail = emailPrincipal(id, nouveauSuffixe());
     await updateDoc(refFiche, { emailEnAttente: nouvelEmail });
-    // … on le crée (il devient le compte connecté) et il prend la place de l'ancien.
-    const principal = await createUserWithEmailAndPassword(auth, nouvelEmail, motDePasseCode(id, nouveauCode));
+    // … on le crée (il devient le compte connecté à part) et il prend la place de l'ancien.
+    const principal = await createUserWithEmailAndPassword(aPart, nouvelEmail, motDePasseCode(id, nouveauCode));
     await updateProfile(principal.user, { displayName: fiche.nom });
     await updateDoc(refFiche, { uid: principal.user.uid, email: nouvelEmail, emailEnAttente: deleteField() });
+    await signOut(aPart);
+    // L'appli se connecte une seule fois, avec le nouveau compte principal.
+    await signInWithEmailAndPassword(auth, nouvelEmail, motDePasseCode(id, nouveauCode));
     ecrireBlocage('code', id, null);
     memoriserNom(fiche.prenom ?? prenom, fiche.nomFamille ?? nom);
   });
@@ -293,7 +294,7 @@ export function changerQuestion({ code, question, reponse }) {
   return operation(async () => {
     if (!question || !reponseValide(reponse)) throw new ErreurCompte('reponse-invalide');
     const { id } = await verifierCodeActuel(code);
-    const aPart = authSecondaire();
+    const aPart = connexionAPart().auth;
     const secours = await createUserWithEmailAndPassword(aPart, emailSecours(id, nouveauSuffixe()), motDePasseReponse(id, reponse));
     await signOut(aPart);
     await updateDoc(doc(db, cheminNom(id)), { question, secoursUid: secours.user.uid, secoursEmail: secours.user.email });

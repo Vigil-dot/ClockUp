@@ -28,14 +28,20 @@ const app = configure ? initializeApp(config) : null;
 export const auth = app ? getAuth(app) : null;
 
 /**
- * Connexion à part, gardée en mémoire seulement : sert à créer un nouveau compte de secours
- * (Mon compte > Changer ma question secrète) sans déconnecter le compte principal.
+ * Connexion à part (compte et base gardés en mémoire seulement, qui parlent directement au serveur).
+ * Sert aux opérations où plusieurs comptes cachés se succèdent : créer mon profil, code oublié,
+ * changer ma question secrète. L'appli principale ne se connecte qu'à la fin, une seule fois, avec le
+ * compte final : ainsi rien ne reste bloqué quand l'appli est ouverte à deux endroits (navigateur + icône),
+ * qui partagent la même copie locale de Firestore.
  */
-let authAPart = null;
-export function authSecondaire() {
+let aPart = null;
+export function connexionAPart() {
   if (!app) return null;
-  if (!authAPart) authAPart = initializeAuth(initializeApp(config, 'secours'), { persistence: inMemoryPersistence });
-  return authAPart;
+  if (!aPart) {
+    const autre = initializeApp(config, 'a-part');
+    aPart = { auth: initializeAuth(autre, { persistence: inMemoryPersistence }), db: getFirestore(autre) };
+  }
+  return aPart;
 }
 
 // Persistance hors ligne : la saisie fonctionne sans réseau et se synchronise au retour du réseau.
