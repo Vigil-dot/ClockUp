@@ -153,4 +153,4 @@ Retenus : 1 appui élastique (tous les boutons), 2 jours en cascade, 5 fenêtres
 ## Pour reprendre (mémo de fin de séance du 20/11/2026)
 - Ouvrir le dossier `ClockUp` dans VS Code, lancer `npm run dev` (adresse : http://localhost:5176, ou http://192.168.1.28:5176 depuis le téléphone sur le même Wi-Fi), puis demander à Claude : « Lis CLAUDE.md et continue ».
 - Reste à faire, dans l'ordre (étapes 3b et 4 faites le 20/11/2026) : toutes les étapes sont codées ; tester sur le téléphone (étapes 4 et 5) ; publier sur Firebase Hosting (https) avec l'accord de l'utilisateur. « Changer mon code » testé en vrai le 20/11/2026 : OK.
-- Publié sur https://clockup-pointage.web.app le 20/11/2026. Le dossier n'est pas encore sous Git (pas de sauvegarde de l'historique).
+- Publié sur https://clockup-pointage.web.app le 20/11/2026. **Dossier sous Git** depuis le 20/11/2026 (branche `main`, dépôt local seulement, 1er commit = version publiée 0.1.0). `.env` et `.claude/settings.local.json` sont exclus. Faire un commit quand l'utilisateur le demande ou après une version publiée.
