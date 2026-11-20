@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Export de l'année – structure du PDF</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+a{color:#C2410C}a:hover{color:#9A3412}
+</style>
+</helmet>
+<div style="width: 1360px; height: 560px; box-sizing: border-box; background: #E9EAEC; color: #1C1F24; padding: 36px 40px; display: flex; flex-direction: column; gap: 22px; font-family: Inter, system-ui, sans-serif">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 24px; font-weight: 700">Export de l'année 2026 — un seul PDF de 12 pages</h1>
+<span style="font-size: 14px; color: #3D424A">ClockUp_Nathaniel-B_Annee-2026.pdf · A4 paysage · semaines 1 à 53 (du 29 déc. 2025 au 3 janv. 2027)</span>
+</div>
+<span style="font-size: 13px; color: #5B616B">2026 compte 53 semaines (règle du jeudi)</span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px">
+<sc-for list="{{pages}}" as="p" hint-placeholder-count="12">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="aspect-ratio: 1.414; background: #FFFFFF; border-radius: 4px; border: {{p.border}}; padding: 8px; box-sizing: border-box; display: flex; flex-direction: column; gap: 5px">
+<div style="height: 6px; width: 60%; background: #1C1F24; border-radius: 2px"></div>
+<sc-if value="{{p.weeks}}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px">
+<sc-for list="{{p.cols}}" as="c" hint-placeholder-count="5">
+<div style="display: flex; flex-direction: column; gap: 2px; opacity: {{c.op}}">
+<div style="height: 5px; background: #1C1F24; border-radius: 1px"></div>
+<div style="flex: 1; display: grid; grid-template-rows: repeat(7, minmax(0, 1fr)); gap: 2px">
+<div style="background: #D5D7DB; border-radius: 1px"></div><div style="background: #D5D7DB; border-radius: 1px"></div><div style="background: #D5D7DB; border-radius: 1px"></div><div style="background: #D5D7DB; border-radius: 1px"></div><div style="background: #D5D7DB; border-radius: 1px"></div><div style="background: #EDEEF0; border-radius: 1px"></div><div style="background: #EDEEF0; border-radius: 1px"></div>
+</div>
+<div style="height: 12px; border: 1px solid #1C1F24; border-radius: 1px"></div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{p.bilan}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px">
+<div style="height: 18px; border: 1px solid #1C1F24; border-radius: 2px"></div><div style="height: 18px; border: 1px solid #1C1F24; border-radius: 2px"></div><div style="height: 18px; border: 1px solid #1C1F24; border-radius: 2px"></div><div style="height: 18px; border: 1px solid #1C1F24; border-radius: 2px"></div><div style="height: 18px; border: 1px solid #1C1F24; border-radius: 2px"></div><div style="height: 18px; border: 1px solid #1C1F24; border-radius: 2px"></div><div style="height: 18px; border: 1px solid #1C1F24; border-radius: 2px"></div>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 3px">
+<div style="height: 6px; background: #1C1F24; border-radius: 1px"></div>
+<div style="height: 5px; background: #D5D7DB"></div><div style="height: 5px; background: #EDEEF0"></div><div style="height: 5px; background: #D5D7DB"></div><div style="height: 5px; background: #EDEEF0"></div><div style="height: 5px; background: #D5D7DB"></div><div style="height: 5px; background: #EDEEF0"></div><div style="height: 5px; background: #D5D7DB"></div>
+</div>
+</sc-if>
+</div>
+<span style="font-size: 13px; font-weight: {{p.weight}}">{{p.label}}</span>
+<span style="font-size: 12px; color: #5B616B; margin-top: -4px">{{p.sub}}</span>
+</div>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 13px; color: #3D424A">Pages 1 à 11 : mêmes feuilles que celles rendues aux RH, 5 semaines par page. Page 12 : bilan annuel, détaillé à droite.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":560}}'>
+class Component extends DCLogic {
+renderVals() {
+const pages = [];
+for (let i = 0; i < 11; i++) {
+  const a = i * 5 + 1, b = Math.min(a + 4, 53), n = b - a + 1;
+  const cols = [0, 1, 2, 3, 4].map((k) => ({ op: k < n ? '1' : '0' }));
+  pages.push({ weeks: true, bilan: false, cols, label: 'Page ' + (i + 1), sub: 'Semaines ' + a + ' à ' + b, border: '1px solid #C9CCD1', weight: '600' });
+}
+pages.push({ weeks: false, bilan: true, cols: [], label: 'Page 12', sub: 'Bilan annuel', border: '2px solid #1C1F24', weight: '700' });
+return { pages };
+}
+}
+</script>
+</body>
+</html>

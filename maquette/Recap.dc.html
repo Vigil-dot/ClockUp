@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Récapitulatif de la période – page 2</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#FFFFFF}
+a{color:#9A3412}a:hover{color:#7C2D12}
+</style>
+</helmet>
+<div style="width: 1123px; height: 794px; box-sizing: border-box; padding: 20px 40px 28px; background: #FFFFFF; color: #111317; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 18px">
+
+<header style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #111317; padding-bottom: 8px">
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="width: 38px; height: 38px; border: 1.5px dashed #767676; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #5B616B">Logo</div>
+<div style="display: flex; flex-direction: column">
+<span style="font-size: 12px; color: #5B616B">[Nom de l'entreprise]</span>
+<h1 style="margin: 0; font-size: 19px; font-weight: 700">Récapitulatif — Nathaniel B.</h1>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: flex-end">
+<span style="font-size: 15px; font-weight: 700">Semaines 43 à 47 · du 19 octobre au 22 novembre 2026</span>
+<span style="font-size: 11px; color: #5B616B">Page 2 · pour vérifier la fiche de paie</span>
+</div>
+</header>
+
+<section style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 700">Total de la période</h2>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{period}}" as="p" hint-placeholder-count="7">
+<div style="border: 1.5px solid {{p.border}}; background: {{p.bg}}; border-radius: 10px; padding: 12px 12px 14px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; color: #3D424A; line-height: 1.25; min-height: 30px">{{p.k}}</span>
+<span style="font-size: 30px; font-weight: 700; line-height: 1; color: {{p.color}}; font-variant-numeric: tabular-nums">{{p.v}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 700">Détail par semaine</h2>
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums">
+<thead>
+<tr style="background: #1C1F24; color: #FFFFFF">
+<sc-for list="{{heads}}" as="h" hint-placeholder-count="10"><th style="padding: 7px 10px; text-align: {{h.align}}; font-weight: 600; font-size: 12px">{{h.t}}</th></sc-for>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+<tr style="background: {{r.bg}}; border-bottom: 1px solid #D5D7DB">
+<sc-for list="{{r.cells}}" as="c" hint-placeholder-count="10"><td style="padding: 7px 10px; text-align: {{c.align}}; font-weight: {{c.weight}}; color: {{c.color}}">{{c.t}}</td></sc-for>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</section>
+
+<div style="margin-top: auto; display: flex; gap: 24px; align-items: center; border: 1px solid #9A9EA5; border-radius: 10px; padding: 12px 16px">
+<span style="display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600"><span aria-hidden="true" style="width: 18px; height: 18px; border: 2px solid #111317; border-radius: 4px"></span>Vérifié sur fiche de paie</span>
+<span style="font-size: 13px; color: #3D424A">le ____ / ____ / ________</span>
+<span style="flex: 1; font-size: 13px; color: #3D424A">Écart constaté : ________________________________________</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1123,"height":794}}'>
+class Component extends DCLogic {
+renderVals() {
+const HAB = [8.75, 8.75, 8.75, 8.75, 4, 0, 0];
+const DN = ['LUN', 'MAR', 'MER', 'JEU', 'VEN', 'SAM', 'DIM'];
+const N = [['08:30','12:30'],['13:15','18:00']];
+const F = [['08:30','12:30']];
+const toH = (s) => { const [h, m] = s.split(':').map(Number); return h + m / 60; };
+const fmt = (x) => { const h = Math.floor(x + 1e-9); const m = Math.round((x - h) * 60); return h + 'h' + String(m).padStart(2, '0'); };
+const night = (a, b) => { const e = b < a ? b + 24 : b; let n = 0; for (let t = a; t < e - 1e-9; t += 0.25) { const h = t % 24; if (h >= 21 || h < 6) n += 0.25; } return n; };
+const W = (n, range, start, days) => ({ n, range, start, days });
+const weeks = [
+  W(43, '19 – 25 oct.', [19,10], [
+    { s: N, r: 1, p: 0 }, { s: N, r: 1, p: 1 }, { s: N, r: 1, p: 0 }, { s: [['08:30','12:30'],['13:15','19:00']], r: 1, p: 1 }, { s: F }, {}, {} ]),
+  W(44, '26 oct. – 1er nov.', [26,10], [
+    { s: N, r: 1, p: 1, note: 'Chantier Nancy – cuisine' }, { s: [['08:30','12:30'],['13:15','20:00']], r: 1, p: 1, note: 'Fin de pose, client absent' }, { s: N, r: 1, p: 1, note: 'Chantier Toul – salle de bain' }, { s: N, r: 1, p: 1, note: 'Attente livraison matériel' }, { s: F, r: 1, p: 1, note: 'Rangement dépôt' }, { s: [['08:00','12:00']], r: 1, p: 0, note: 'Rattrapage retard Toul' }, { ferie: 'Toussaint' } ]),
+  W(45, '2 – 8 nov.', [2,11], [
+    { s: N, r: 1, p: 1 }, { s: N, r: 1, p: 1 }, { s: N, r: 1, p: 1 }, { s: N, r: 1, p: 1 }, {}, {}, {} ]),
+  W(46, '9 – 15 nov.', [9,11], [
+    { s: N, r: 1, p: 0 }, { s: N, r: 1, p: 1 }, { ferie: 'Armistice' }, { s: [['08:30','12:30'],['13:15','19:00']], r: 1, p: 1, note: 'Livraison en retard' }, { s: F }, {}, {} ]),
+  W(47, '16 – 22 nov.', [16,11], [
+    { cp: true }, { s: N, r: 1, p: 1 }, { s: [['08:30','12:30'],['13:15','18:00'],['21:00','23:00']], r: 1, p: 1, note: 'Dépannage client le soir' }, { s: N, r: 1, p: 1 }, { s: F }, {}, { s: [['08:00','12:00']] } ])
+];
+const months = { 10: 31, 11: 30 };
+const P = { hs25: 0, hs50: 0, dim: 0, nuit: 0, recup: 0, r: 0, p: 0 };
+const out = weeks.map((w) => {
+  let total = 0, dim = 0, nuit = 0, r = 0, p = 0;
+  const days = w.days.map((d, i) => {
+    const day = w.start[0] + i, over = day > months[w.start[1]];
+    const num = String(over ? day - months[w.start[1]] : day);
+    const slots = d.s || [];
+    const worked = slots.reduce((a, [x, y]) => { let s = toH(x), e = toH(y); if (e < s) e += 24; return a + e - s; }, 0);
+    const n = slots.reduce((a, [x, y]) => a + night(toH(x), toH(y)), 0);
+    const empty = !slots.length && !d.ferie && !d.cp;
+    let counted = worked, tag = '', tagColor = '#1D3F99';
+    let bg = '#FFFFFF', border = '#9A9EA5', dayBg = '#1C1F24', dayColor = '#FFFFFF';
+    if (d.ferie) { tag = 'FÉRIÉ · ' + d.ferie; bg = '#E6ECFA'; border = '#8EA4DC'; dayBg = '#1D3F99'; counted = i < 5 ? HAB[i] : 0; if (worked) dim += worked; }
+    else if (d.cp) { tag = 'CONGÉ PAYÉ'; tagColor = '#3D424A'; bg = '#EDEEF0'; dayBg = '#5B616B'; counted = HAB[i]; }
+    else if (i === 6 && worked) dim += worked;
+    if (empty) { border = '#C9CCD1'; dayBg = '#EDEEF0'; dayColor = '#5B616B'; }
+    total += counted; nuit += n; r += d.r || 0; p += d.p || 0;
+    const pills = [];
+    if (d.r) pills.push({ t: 'Repas ' + d.r, bg: '#FDEBDC', color: '#8A2E0B' });
+    if (d.p) pills.push({ t: 'Prime ' + d.p, bg: '#E1E8F2', color: '#1C3A5E' });
+    if (n) pills.push({ t: 'Nuit ' + fmt(n), bg: '#2B2F36', color: '#FFFFFF' });
+    if (i === 6 && worked) pills.push({ t: 'Dim. ' + fmt(worked), bg: '#E6ECFA', color: '#1D3F99' });
+    return { name: DN[i], num, total: counted ? fmt(counted) : '', tag, tagColor, bg, border, dayBg, dayColor,
+      minH: empty ? '30px' : '44px', slots: slots.map(([x, y]) => x + ' – ' + y), pills, note: d.note || '' };
+  });
+  const hs25 = Math.min(Math.max(total - 39, 0), 4), hs50 = Math.max(total - 43, 0), recup = Math.max(39 - total, 0);
+  P.hs25 += hs25; P.hs50 += hs50; P.dim += dim; P.nuit += nuit; P.recup += recup; P.r += r; P.p += p;
+  const T = (k, v, b) => ({ k, v, weight: b ? '700' : '400' });
+  return { n: w.n, range: w.range, days, total: fmt(total),
+    tots: [T('HS 25 %', fmt(hs25), hs25 > 0), T('HS 50 %', fmt(hs50), hs50 > 0), T('Dim/Fér.', fmt(dim), dim > 0), T('Nuit', fmt(nuit), nuit > 0), T('Récup', fmt(recup), recup > 0), T('Repas', String(r)), T('Primes', String(p))] };
+});
+const hot = (v) => v && v !== '0h00' && v !== '0';
+const rows = out.map((w, i) => {
+  const vals = [w.total].concat(w.tots.map((t) => t.v));
+  const cells = [
+    { t: 'Semaine ' + w.n, align: 'left', weight: '700', color: '#111317' },
+    { t: w.range, align: 'left', weight: '400', color: '#3D424A' }
+  ].concat(vals.map((v, k) => ({ t: v, align: 'right', weight: (k === 0 || hot(v)) ? '700' : '400', color: hot(v) ? '#111317' : '#A3A7AE' })));
+  return { bg: i % 2 ? '#F7F7F8' : '#FFFFFF', cells };
+});
+const pv = [fmt(P.hs25), fmt(P.hs50), fmt(P.dim), fmt(P.nuit), fmt(P.recup), String(P.r), String(P.p)];
+rows.push({ bg: '#EDEEF0', cells: [
+  { t: 'Total période', align: 'left', weight: '700', color: '#111317' }, { t: '', align: 'left', weight: '400', color: '#111317' },
+  { t: '—', align: 'right', weight: '400', color: '#5B616B' }].concat(pv.map((v) => ({ t: v, align: 'right', weight: '700', color: '#111317' }))) });
+const card = (k, v) => ({ k, v, color: (v === '0h00' || v === '0') ? '#A3A7AE' : '#111317', border: '#111317', bg: '#FFFFFF' });
+const al = (t, a) => ({ t, align: a || 'right' });
+return {
+  period: [card('Heures sup 25 %', pv[0], true), card('Heures sup 50 %', pv[1], true), card('Dimanche & férié (100 %)', pv[2]), card('Heures de nuit', pv[3]), card('Récup', pv[4]), card('Repas (paniers)', pv[5]), card('Primes de déplacement', pv[6])],
+  heads: [al('Semaine', 'left'), al('Dates', 'left'), al('Total'), al('HS 25 %'), al('HS 50 %'), al('Dim/Férié'), al('Nuit'), al('Récup'), al('Repas'), al('Primes')],
+  rows
+};
+}
+}
+</script>
+</body>
+</html>

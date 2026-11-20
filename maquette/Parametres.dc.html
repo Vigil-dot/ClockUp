@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Paramètres</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+a{color:#C2410C}a:hover{color:#9A3412}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 1900px; box-sizing: border-box; background: #F4F4F1; color: #1C1F24; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; padding-bottom: 28px">
+
+<header style="background: #1C1F24; color: #FFFFFF; padding: 20px 16px 18px; display: flex; align-items: center; gap: 12px">
+<a href="Main.dc.html" aria-label="Retour" style="width: 44px; height: 44px; border-radius: 10px; background: #2E333B; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 6l-6 6 6 6"></path></svg></a>
+<span style="font-size: 20px; font-weight: 700">Paramètres</span>
+</header>
+
+<h2 style="margin: 20px 16px 8px; font-size: 13px; font-weight: 700; color: #5B616B; letter-spacing: 0.05em">HORAIRES ET CALCULS</h2>
+<div style="margin: 0 16px; background: #FFFFFF; border-radius: 14px; display: flex; flex-direction: column">
+<div style="padding: 12px 14px 4px; font-size: 15px; font-weight: 600">Horaires habituels</div>
+<sc-for list="{{hab}}" as="h" hint-placeholder-count="4">
+<button style="min-height: 48px; border: 0; border-bottom: 1px solid #EDEEF0; background: transparent; padding: 0 14px; display: flex; align-items: center; gap: 10px; font-family: Inter, sans-serif; text-align: left; color: #1C1F24">
+<span style="width: 74px; font-size: 14px; color: #5B616B">{{h.d}}</span>
+<span style="flex: 1; font-size: 14px; font-variant-numeric: tabular-nums">{{h.s}}</span>
+<span style="font-size: 14px; font-weight: 700">{{h.t}}</span>
+<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9A9EA5" stroke-width="2.5" stroke-linecap="round"><path d="M9 6l6 6-6 6"></path></svg>
+</button>
+</sc-for>
+<div style="min-height: 56px; border-bottom: 1px solid #EDEEF0; padding: 0 14px; display: flex; align-items: center; justify-content: space-between">
+<span style="font-size: 15px">Base hebdomadaire</span>
+<div style="display: flex; align-items: center; gap: 4px">
+<button aria-label="Moins" style="width: 40px; height: 40px; border: 0; border-radius: 10px; background: #F4F4F1; font-size: 20px; color: #1C1F24">−</button>
+<span style="width: 52px; text-align: center; font-size: 16px; font-weight: 700">39 h</span>
+<button aria-label="Plus" style="width: 40px; height: 40px; border: 0; border-radius: 10px; background: #F4F4F1; font-size: 20px; color: #1C1F24">+</button>
+</div>
+</div>
+<div style="padding: 12px 14px; border-bottom: 1px solid #EDEEF0; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px">Heures de nuit</span>
+<div style="display: flex; align-items: center; gap: 10px">
+<button style="flex: 1; height: 44px; border: 1.5px solid #DADCE0; border-radius: 10px; background: #FFFFFF; font-family: Inter, sans-serif; font-size: 17px; font-weight: 600; color: #1C1F24">21:00</button>
+<span aria-hidden="true" style="color: #5B616B">→</span>
+<button style="flex: 1; height: 44px; border: 1.5px solid #DADCE0; border-radius: 10px; background: #FFFFFF; font-family: Inter, sans-serif; font-size: 17px; font-weight: 600; color: #1C1F24">06:00</button>
+</div>
+<button style="align-self: flex-start; min-height: 36px; border: 0; background: transparent; padding: 0; color: #C2410C; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600">Rétablir le réglage légal</button>
+</div>
+<div style="padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px">Jours fériés</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; background: #F4F4F1; border-radius: 12px; padding: 4px">
+<button style="height: 38px; border: 0; border-radius: 9px; background: #1C1F24; color: #FFFFFF; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600">National</button>
+<button style="height: 38px; border: 0; border-radius: 9px; background: transparent; color: #3D424A; font-family: Inter, sans-serif; font-size: 14px">Alsace-Moselle</button>
+</div>
+</div>
+</div>
+
+<h2 style="margin: 24px 16px 8px; font-size: 13px; font-weight: 700; color: #5B616B; letter-spacing: 0.05em">AFFICHAGE</h2>
+<div style="margin: 0 16px; background: #FFFFFF; border-radius: 14px; display: flex; flex-direction: column">
+<div style="padding: 12px 14px; border-bottom: 1px solid #EDEEF0; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px">Thème</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: #F4F4F1; border-radius: 12px; padding: 4px">
+<button style="height: 38px; border: 0; border-radius: 9px; background: #1C1F24; color: #FFFFFF; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600">Auto</button>
+<button style="height: 38px; border: 0; border-radius: 9px; background: transparent; color: #3D424A; font-family: Inter, sans-serif; font-size: 14px">Clair</button>
+<button style="height: 38px; border: 0; border-radius: 9px; background: transparent; color: #3D424A; font-family: Inter, sans-serif; font-size: 14px">Sombre</button>
+</div>
+</div>
+<div style="padding: 12px 14px; border-bottom: 1px solid #EDEEF0; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px">Affichage de la semaine</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: #F4F4F1; border-radius: 12px; padding: 4px">
+<button style="height: 38px; border: 0; border-radius: 9px; background: #1C1F24; color: #FFFFFF; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600">Auto</button>
+<button style="height: 38px; border: 0; border-radius: 9px; background: transparent; color: #3D424A; font-family: Inter, sans-serif; font-size: 14px">Verticale</button>
+<button style="height: 38px; border: 0; border-radius: 9px; background: transparent; color: #3D424A; font-family: Inter, sans-serif; font-size: 14px">Horizontale</button>
+</div>
+<span style="font-size: 12px; color: #5B616B">Auto : verticale quand le téléphone est debout, horizontale quand tu le tournes.</span>
+</div>
+<sc-for list="{{affToggles}}" as="t" hint-placeholder-count="2">
+<div style="min-height: 60px; border-bottom: 1px solid #EDEEF0; padding: 8px 14px; display: flex; align-items: center; gap: 12px">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px">{{t.k}}</span><span style="font-size: 12px; color: #5B616B">{{t.sub}}</span></div>
+<button onClick="{{t.toggle}}" aria-label="{{t.k}}" style="width: 52px; height: 32px; border: 0; border-radius: 16px; background: {{t.bg}}; position: relative; flex-shrink: 0"><span style="position: absolute; top: 3px; left: {{t.knob}}; width: 26px; height: 26px; border-radius: 13px; background: #FFFFFF"></span></button>
+</div>
+</sc-for>
+</div>
+
+<h2 style="margin: 24px 16px 8px; font-size: 13px; font-weight: 700; color: #5B616B; letter-spacing: 0.05em">NOTIFICATIONS</h2>
+<div style="margin: 0 16px; background: #FFFFFF; border-radius: 14px; display: flex; flex-direction: column">
+<sc-for list="{{notifs}}" as="t" hint-placeholder-count="2">
+<div style="padding: 10px 14px; border-bottom: 1px solid #EDEEF0; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px">{{t.k}}</span><span style="font-size: 12px; color: #5B616B">{{t.sub}}</span></div>
+<button onClick="{{t.toggle}}" aria-label="{{t.k}}" style="width: 52px; height: 32px; border: 0; border-radius: 16px; background: {{t.bg}}; position: relative; flex-shrink: 0"><span style="position: absolute; top: 3px; left: {{t.knob}}; width: 26px; height: 26px; border-radius: 13px; background: #FFFFFF"></span></button>
+</div>
+<sc-if value="{{t.on}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span style="font-size: 14px; color: #3D424A">{{t.optK}}</span>
+<button style="height: 40px; padding: 0 16px; border: 1.5px solid #DADCE0; border-radius: 10px; background: #FFFFFF; font-family: Inter, sans-serif; font-size: 16px; font-weight: 600; color: #1C1F24">{{t.optV}}</button>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+
+<h2 style="margin: 24px 16px 8px; font-size: 13px; font-weight: 700; color: #5B616B; letter-spacing: 0.05em">ENTREPRISE (FACULTATIF)</h2>
+<div style="margin: 0 16px; background: #FFFFFF; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="ent" style="font-size: 13px; color: #3D424A">Nom de l'entreprise</label>
+<input id="ent" type="text" placeholder="Imprimé en haut de la feuille" style="height: 46px; box-sizing: border-box; border: 1.5px solid #DADCE0; border-radius: 10px; padding: 0 12px; font-family: Inter, sans-serif; font-size: 15px">
+</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="width: 64px; height: 64px; border-radius: 12px; border: 2px dashed #9A9EA5; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #5B616B">Logo</div>
+<div style="flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button style="height: 42px; border: 0; border-radius: 10px; background: #F4F4F1; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; color: #1C1F24">Choisir</button>
+<button style="height: 42px; border: 0; border-radius: 10px; background: #F4F4F1; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; color: #9A9EA5">Supprimer</button>
+</div>
+</div>
+</div>
+
+<h2 style="margin: 24px 16px 8px; font-size: 13px; font-weight: 700; color: #5B616B; letter-spacing: 0.05em">DIVERS</h2>
+<div style="margin: 0 16px; background: #FFFFFF; border-radius: 14px">
+<a href="Tuto.dc.html" style="min-height: 52px; padding: 0 14px; display: flex; justify-content: space-between; align-items: center; font-size: 15px; color: #1C1F24; text-decoration: none">Revoir le tuto d'installation<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9A9EA5" stroke-width="2.5" stroke-linecap="round"><path d="M9 6l6 6-6 6"></path></svg></a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1900}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { chantier: false, cp: false, rappel: true, rendre: true }; }
+renderVals() {
+const s = this.state;
+const T = (key, k, sub, extra) => Object.assign({ k, sub, on: !!s[key], bg: s[key] ? '#C2410C' : '#C9CCD1', knob: s[key] ? '23px' : '3px', toggle: () => this.setState({ [key]: !s[key] }) }, extra || {});
+return {
+  hab: [
+    { d: 'Lun → Jeu', s: '08:30–12:30 · 13:15–18:00', t: '8h45' },
+    { d: 'Vendredi', s: '08:30–12:30', t: '4h00' },
+    { d: 'Samedi', s: '—', t: '0h00' },
+    { d: 'Dimanche', s: '—', t: '0h00' }
+  ],
+  affToggles: [
+    T('chantier', 'Champ « Chantier »', 'Ajoute un champ chantier dans la saisie du jour'),
+    T('cp', 'Congés et maladie dans le bilan', 'Nombre de jours dans le bilan annuel')
+  ],
+  notifs: [
+    T('rappel', 'Rappel de saisie', 'Seulement si la journée est vide', { optK: 'Heure du rappel', optV: '18:30' }),
+    T('rendre', 'Rappel « feuille à rendre »', 'Pense à exporter et rendre ta feuille', { optK: 'Jour du mois', optV: 'Le 20' })
+  ]
+};
+}
+}
+</script>
+</body>
+</html>

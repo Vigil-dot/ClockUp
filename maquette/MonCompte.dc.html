@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mon compte</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+a{color:#C2410C}a:hover{color:#9A3412}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 1420px; box-sizing: border-box; background: #F4F4F1; color: #1C1F24; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif">
+
+<header style="background: #1C1F24; color: #FFFFFF; padding: 20px 16px 18px; display: flex; align-items: center; gap: 12px">
+<a href="Main.dc.html" aria-label="Retour" style="width: 44px; height: 44px; border-radius: 10px; background: #2E333B; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 6l-6 6 6 6"></path></svg></a>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 20px; font-weight: 700">Mon compte</span>
+<span style="font-size: 13px; color: #C9CCD1">Nathaniel B.</span>
+</div>
+</header>
+
+<section style="padding: 16px 16px 0; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h2 style="margin: 0; font-size: 17px; font-weight: 700">Bilan annuel</h2>
+<div style="display: flex; align-items: center; gap: 4px; background: #FFFFFF; border-radius: 10px; padding: 2px">
+<button aria-label="Année précédente" style="width: 36px; height: 36px; border: 0; background: transparent; color: #1C1F24; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<span style="font-size: 15px; font-weight: 700; padding: 0 4px">2026</span>
+<button aria-label="Année suivante" style="width: 36px; height: 36px; border: 0; background: transparent; color: #9A9EA5; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 6l6 6-6 6"></path></svg></button>
+</div>
+</div>
+
+<div style="background: #FFFFFF; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="background: #F4F4F1; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #5B616B">Heures sup 25 %</span><span style="font-size: 24px; font-weight: 700; color: #1C1F24">96h00</span></div>
+<div style="background: #F4F4F1; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #5B616B">Heures sup 50 %</span><span style="font-size: 24px; font-weight: 700; color: #1C1F24">14h30</span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #5B616B">Dim. & férié</span><span style="font-size: 17px; font-weight: 700">12h00</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #5B616B">Nuit</span><span style="font-size: 17px; font-weight: 700">9h00</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #5B616B">Récup</span><span style="font-size: 17px; font-weight: 700">18h00</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #5B616B">Repas</span><span style="font-size: 17px; font-weight: 700">182</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #5B616B">Primes dép.</span><span style="font-size: 17px; font-weight: 700">164</span></div>
+</div>
+<p style="margin: 0; font-size: 12px; color: #5B616B">Du 1er janvier à aujourd'hui · chiffres d'exemple</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button style="height: 46px; border: 1.5px solid #C2410C; border-radius: 12px; background: #FFFFFF; color: #C2410C; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600">Exporter l'année</button>
+<button style="height: 46px; border: 1.5px solid #C9CCD1; border-radius: 12px; background: #FFFFFF; color: #1C1F24; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600">Mes données (Excel)</button>
+</div>
+</div>
+</section>
+
+<section style="padding: 22px 16px 0; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h2 style="margin: 0; font-size: 17px; font-weight: 700">Périodes rendues</h2>
+<span style="font-size: 13px; color: #5B616B">{{todo}}</span>
+</div>
+
+<sc-for list="{{periods}}" as="p" hint-placeholder-count="3">
+<div style="background: #FFFFFF; border-radius: 14px; border: 1.5px solid {{p.border}}; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 16px; font-weight: 700">Semaines {{p.weeks}}</span>
+<span style="font-size: 13px; color: #5B616B">{{p.dates}} · rendue le {{p.sent}}</span>
+</div>
+<span style="flex-shrink: 0; padding: 4px 9px; border-radius: 20px; font-size: 12px; font-weight: 600; background: {{p.badgeBg}}; color: {{p.badgeColor}}">{{p.badge}}</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; background: #F4F4F1; border-radius: 10px; padding: 8px 10px">
+<div style="display: flex; flex-direction: column"><span style="font-size: 11px; color: #5B616B">HS 25 %</span><span style="font-size: 14px; font-weight: 700">{{p.hs25}}</span></div>
+<div style="display: flex; flex-direction: column"><span style="font-size: 11px; color: #5B616B">HS 50 %</span><span style="font-size: 14px; font-weight: 700">{{p.hs50}}</span></div>
+<div style="display: flex; flex-direction: column"><span style="font-size: 11px; color: #5B616B">Repas</span><span style="font-size: 14px; font-weight: 700">{{p.r}}</span></div>
+<div style="display: flex; flex-direction: column"><span style="font-size: 11px; color: #5B616B">Primes</span><span style="font-size: 14px; font-weight: 700">{{p.p}}</span></div>
+</div>
+<button onClick="{{p.toggle}}" style="min-height: 44px; border: 0; background: transparent; padding: 0; display: flex; align-items: center; gap: 10px; font-family: Inter, sans-serif; font-size: 15px; color: #1C1F24; text-align: left">
+<span aria-hidden="true" style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 6px; border: 2px solid {{p.boxBorder}}; background: {{p.boxBg}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">{{p.tick}}</span>
+Vérifié sur fiche de paie
+</button>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<a href="Recap.dc.html" style="height: 42px; border-radius: 10px; background: #F4F4F1; color: #1C1F24; font-size: 14px; font-weight: 600; text-decoration: none; display: flex; align-items: center; justify-content: center">Voir le récapitulatif</a>
+<a href="Feuille.dc.html" style="height: 42px; border-radius: 10px; background: #F4F4F1; color: #1C1F24; font-size: 14px; font-weight: 600; text-decoration: none; display: flex; align-items: center; justify-content: center">Réimprimer</a>
+</div>
+</div>
+</sc-for>
+</section>
+
+<section style="padding: 22px 16px 28px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 700">Compte</h2>
+<div style="background: #FFFFFF; border-radius: 14px; display: flex; flex-direction: column">
+<button style="min-height: 52px; border: 0; border-bottom: 1px solid #EDEEF0; background: transparent; padding: 0 14px; display: flex; justify-content: space-between; align-items: center; font-family: Inter, sans-serif; font-size: 15px; color: #1C1F24">Changer mon code<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9A9EA5" stroke-width="2.5" stroke-linecap="round"><path d="M9 6l6 6-6 6"></path></svg></button>
+<button style="min-height: 52px; border: 0; border-bottom: 1px solid #EDEEF0; background: transparent; padding: 0 14px; display: flex; justify-content: space-between; align-items: center; font-family: Inter, sans-serif; font-size: 15px; color: #1C1F24">Changer ma question secrète<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9A9EA5" stroke-width="2.5" stroke-linecap="round"><path d="M9 6l6 6-6 6"></path></svg></button>
+<button style="min-height: 52px; border: 0; background: transparent; padding: 0 14px; display: flex; align-items: center; font-family: Inter, sans-serif; font-size: 15px; font-weight: 600; color: #B42318">Se déconnecter</button>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1420}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { ok: { a: false, b: true, c: true } }; }
+renderVals() {
+const base = [
+  { id: 'a', weeks: '43 à 47', dates: '19 oct. – 22 nov.', sent: '22/11', hs25: '10h00', hs50: '4h00', r: 20, p: 16 },
+  { id: 'b', weeks: '39 à 42', dates: '21 sept. – 18 oct.', sent: '20/10', hs25: '7h30', hs50: '0h00', r: 17, p: 15 },
+  { id: 'c', weeks: '35 à 38', dates: '24 août – 20 sept.', sent: '21/09', hs25: '9h15', hs50: '1h45', r: 18, p: 14 }
+];
+const ok = this.state.ok;
+const periods = base.map((x) => {
+  const v = !!ok[x.id];
+  return { ...x, badge: v ? 'Vérifiée' : 'À vérifier', badgeBg: v ? '#E6F4EA' : '#FFF4ED', badgeColor: v ? '#1E6B34' : '#9A3412',
+    border: v ? '#FFFFFF' : '#F3B48C', tick: v ? '✓' : '', boxBg: v ? '#1E6B34' : '#FFFFFF', boxBorder: v ? '#1E6B34' : '#9A9EA5',
+    toggle: () => this.setState({ ok: { ...ok, [x.id]: !v } }) };
+});
+const n = periods.filter((x) => x.badge === 'À vérifier').length;
+return { periods, todo: n ? n + ' à vérifier' : 'Tout est vérifié' };
+}
+}
+</script>
+</body>
+</html>

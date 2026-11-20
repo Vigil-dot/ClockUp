@@ -1,0 +1,18 @@
+{
+  "name": "ClockUp — mes heures",
+  "short_name": "ClockUp",
+  "description": "Pointage des heures : heures sup, dimanche et férié, nuit, paniers, primes et récup.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1C1F24",
+  "theme_color": "#1C1F24",
+  "lang": "fr",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

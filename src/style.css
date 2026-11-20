@@ -1,0 +1,4235 @@
+/* ClockUp — style provisoire de la maquette (fond sombre, accent orange, police Inter).
+   Toutes les couleurs sont regroupées ici pour pouvoir changer de style facilement. */
+:root {
+  --fonce: #1c1f24; /* fond sombre, en-têtes */
+  --fonce-2: #2e333b; /* boutons sur fond sombre */
+  --fonce-bord: #3d424a;
+  --gris-fonce: #5b616b;
+  --gris: #9a9ea5;
+  --gris-clair: #c9ccd1;
+  --fond: #f4f4f1; /* fond clair des éléments (étiquettes, boutons gris) */
+  --fond-page: #e8e8e3; /* fond des écrans et des fenêtres (style validé le 18/11/2026) */
+  --contour-case: #d6d6d0; /* fin contour des cases blanches posées sur --fond-page */
+  --carte: #ffffff;
+  --texte: #1c1f24;
+  --texte-doux: #3d424a;
+  --accent: #c2410c; /* orange foncé (boutons, bords) */
+  --accent-vif: #f28c4e; /* orange clair (sur fond sombre) */
+  --accent-appui: #9a3412;
+  --erreur: #b42318;
+  --erreur-fond-sombre: #f97066;
+  --info-fond: #e9eef7;
+  --info-texte: #1c2a4a;
+  --info-icone: #1d3f99;
+  --bord: #dadce0;
+  --ferie-fond: #e6ecfa;
+  --ferie-bord: #8ea4dc;
+  --ferie-texte: #1d4ed8;
+  --ferie-doux: #3a4a6b;
+  --ferie-fonce: #1d3f99;
+  --absence-fond: #edeef0;
+  --vide-tete: #e4e5e8;
+  --nul: #a3a7ae; /* compteur à 0 : gris clair */
+  --repas-fond: #fdebdc;
+  --repas-texte: #8a2e0b;
+  --prime-fond: #e1e8f2;
+  --prime-texte: #1c3a5e;
+  --nuit-fond: #2b2f36;
+  --vert: #1e6b34;
+  --rayon: 12px;
+  --rayon-grand: 14px;
+
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--texte);
+  background: var(--fonce);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+  min-height: 100dvh;
+}
+body {
+  background: var(--fonce);
+  overscroll-behavior-y: none;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid var(--accent-vif);
+  outline-offset: 2px;
+}
+
+/* ---------- Mises en page ---------- */
+.ecran {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  max-width: 560px;
+  margin: 0 auto;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.ecran-sombre {
+  background: var(--fonce);
+  color: #fff;
+  padding: calc(40px + env(safe-area-inset-top)) 24px calc(20px + env(safe-area-inset-bottom));
+  gap: 22px;
+}
+.ecran-clair {
+  background: var(--fond);
+  color: var(--texte);
+}
+.fond-clair {
+  background: var(--fond);
+  min-height: 100dvh;
+}
+
+.entete {
+  background: var(--fonce);
+  color: #fff;
+  padding: calc(20px + env(safe-area-inset-top)) 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.entete-titre {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.entete-titre strong {
+  font-size: 20px;
+  font-weight: 700;
+}
+.entete-titre span {
+  font-size: 13px;
+  color: var(--gris-clair);
+}
+.bouton-carre {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 10px;
+  background: var(--fonce-2);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.contenu {
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.pied {
+  margin-top: auto;
+  padding: 0 16px 24px;
+}
+
+/* ---------- Logo ---------- */
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.logo-texte {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.logo-texte span {
+  color: var(--accent-vif);
+}
+
+/* ---------- Champs ---------- */
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.champ > label,
+.champ-titre {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--texte-doux);
+}
+.champ input,
+.champ select {
+  height: 50px;
+  border: 1.5px solid var(--gris-clair);
+  border-radius: var(--rayon);
+  background: var(--carte);
+  padding: 0 14px;
+  font-size: 16px;
+  color: var(--texte);
+  width: 100%;
+}
+.champ select {
+  padding: 0 12px;
+  font-size: 15px;
+}
+.champ input:focus,
+.champ select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.aide {
+  font-size: 12px;
+  color: var(--gris-fonce);
+}
+.ecran-sombre .champ > label {
+  color: var(--gris-clair);
+  font-weight: 400;
+}
+.ecran-sombre .champ input {
+  height: 52px;
+  border-color: var(--fonce-bord);
+  background: var(--fonce-2);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+}
+.ecran-sombre .champ input:focus {
+  border-color: var(--accent-vif);
+}
+
+/* ---------- Code : points (connexion) ---------- */
+.code-points {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.code-points > span {
+  font-size: 13px;
+  color: var(--gris-clair);
+}
+.points {
+  display: flex;
+  gap: 18px;
+}
+.points i {
+  width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  border: 2px solid var(--gris-fonce);
+}
+.points i.plein {
+  background: var(--accent-vif);
+  border-color: var(--accent-vif);
+}
+.secoue {
+  animation: secoue 0.4s;
+}
+@keyframes secoue {
+  20%,
+  60% {
+    transform: translateX(-8px);
+  }
+  40%,
+  80% {
+    transform: translateX(8px);
+  }
+}
+
+/* ---------- Pavé numérique ---------- */
+.pave {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0 12px;
+}
+.pave button {
+  height: 64px;
+  border: 0;
+  border-radius: 32px;
+  background: var(--fonce-2);
+  color: #fff;
+  font-size: 26px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.1s;
+}
+.pave button:active:not(:disabled) {
+  background: var(--fonce-bord);
+}
+.pave button.transparent {
+  background: transparent;
+}
+.pave button:disabled {
+  opacity: 0.35;
+}
+.pave .vide {
+  visibility: hidden;
+}
+
+/* ---------- Code : 4 cases (création, code oublié) ---------- */
+.cases {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 56px);
+  gap: 10px;
+}
+.cases span {
+  height: 60px;
+  border-radius: var(--rayon);
+  background: var(--carte);
+  border: 1.5px solid var(--gris-clair);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: var(--texte);
+}
+.cases span.remplie {
+  border-color: var(--accent);
+}
+.cases:focus-within span.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.18);
+}
+.cases input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  border: 0;
+  font-size: 16px; /* évite le zoom automatique sur iPhone */
+  caret-color: transparent;
+}
+.lien-discret {
+  align-self: flex-start;
+  border: 0;
+  background: none;
+  padding: 4px 0;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ---------- Boutons ---------- */
+.bouton-principal {
+  width: 100%;
+  height: 54px;
+  border: 0;
+  border-radius: var(--rayon-grand);
+  background: var(--accent);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.bouton-principal:active:not(:disabled) {
+  background: var(--accent-appui);
+}
+.bouton-principal:disabled {
+  opacity: 0.45;
+}
+.bouton-secondaire {
+  width: 100%;
+  height: 50px;
+  border: 1.5px solid var(--gris-clair);
+  border-radius: var(--rayon-grand);
+  background: var(--carte);
+  color: var(--texte);
+  font-size: 15px;
+  font-weight: 600;
+}
+.liens {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.liens button {
+  border: 0;
+  background: none;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 10px;
+  color: #fff;
+}
+.liens button.orange {
+  color: var(--accent-vif);
+}
+
+/* ---------- Messages ---------- */
+.info {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: var(--info-fond);
+  border-radius: var(--rayon);
+  padding: 12px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--info-texte);
+}
+.info svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--info-icone);
+}
+.erreur {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--erreur);
+  line-height: 1.4;
+  margin: 0;
+}
+.ecran-sombre .erreur {
+  color: var(--erreur-fond-sombre);
+  text-align: center;
+  min-height: 20px;
+}
+.question {
+  background: var(--carte);
+  border-radius: var(--rayon);
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* ---------- Démarrage ---------- */
+.demarrage {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--fonce);
+}
+.texte-centre {
+  text-align: center;
+  line-height: 1.5;
+  color: var(--gris-clair);
+}
+.texte-centre code {
+  color: #fff;
+}
+
+/* ---------- Prénom | Nom ---------- */
+.deux-champs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* =====================================================================
+   Étape 2 — Semaine, saisie, roulettes, choix de la semaine
+   ===================================================================== */
+
+.ecran-semaine {
+  min-height: 100dvh;
+  color: var(--texte);
+}
+
+/* ---------- Semaine verticale (écran 1) ---------- */
+.semaine-v {
+  max-width: 560px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.semaine-entete {
+  background: var(--fonce);
+  color: #fff;
+  padding: calc(20px + env(safe-area-inset-top)) 16px 16px;
+  display: flex;
+  flex-direction: column;
+}
+.ligne-semaine {
+  justify-content: space-between;
+}
+.boutons-haut {
+  display: flex;
+  gap: 8px;
+}
+.bouton-carre.orange {
+  background: var(--accent);
+}
+.bouton-fleche {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 22px;
+  background: var(--fonce-2);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bouton-fleche.petite {
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+}
+.titre-semaine {
+  min-height: 44px;
+  padding: 2px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.titre-semaine strong {
+  font-size: 22px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.titre-semaine strong svg {
+  color: var(--accent-vif);
+}
+.titre-semaine span {
+  font-size: 13px;
+  color: var(--gris-clair);
+}
+.titre-semaine.en-ligne {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 10px;
+  padding: 2px 6px;
+}
+.titre-semaine.en-ligne strong {
+  font-size: 19px;
+}
+
+.semaine-corps {
+  flex: 1;
+  padding: 12px 16px calc(20px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+}
+.liste-jours {
+  display: flex;
+  flex-direction: column;
+}
+.jour {
+  text-align: left;
+  background: var(--carte);
+  display: flex;
+  align-items: center;
+  color: var(--texte);
+}
+.jour-date {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+.jour-date b {
+  font-weight: 700;
+}
+.jour-contenu {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.jour-creneaux {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.jour-info {
+  font-size: 12px;
+  color: var(--gris-fonce);
+}
+.jour-note {
+  font-size: 12px;
+  font-style: italic;
+  overflow: hidden;
+}
+.jour-etiquette {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ferie-texte);
+}
+.jour-total {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  flex-shrink: 0;
+}
+.jour-total small,
+.colonne-total small {
+  font-size: 10px;
+  font-weight: 500;
+  font-style: italic;
+  white-space: nowrap;
+}
+.jour-vide {
+  background: transparent;
+  color: var(--gris-fonce);
+}
+.jour-ferie {
+  background: var(--ferie-fond);
+}
+.jour-ferie .jour-date small,
+.jour-ferie .jour-info,
+.jour-ferie .jour-total {
+  color: var(--ferie-doux);
+}
+.jour-absence {
+  background: var(--absence-fond);
+}
+.jour-absence .jour-etiquette {
+  color: var(--texte-doux);
+}
+
+.totaux-semaine {
+  background: var(--carte);
+  display: flex;
+  flex-direction: column;
+}
+b.acquis {
+  font-weight: 700;
+  color: var(--texte);
+}
+b.nul {
+  font-weight: 500;
+  color: var(--nul);
+}
+
+/* ---------- Semaine horizontale (écran 12) ---------- */
+.semaine-h {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+.semaine-h-entete {
+  background: var(--fonce);
+  color: #fff;
+  padding: env(safe-area-inset-top) 16px 0;
+  display: flex;
+  align-items: center;
+}
+.espace {
+  flex: 1;
+}
+.colonnes-jours {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.colonne-jour {
+  border: 1px solid var(--gris-clair);
+  border-radius: 10px;
+  background: var(--carte);
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  color: var(--texte);
+  min-height: 0;
+}
+.colonne-tete {
+  width: 100%;
+  background: var(--fonce);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.colonne-tete small {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.colonne-tete b {
+  font-size: 15px;
+}
+.colonne-corps {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.colonne-corps .jour-etiquette {
+  font-size: 10px;
+  color: var(--ferie-fonce);
+}
+.colonne-corps .jour-info,
+.colonne-corps .jour-note {
+  font-size: 11px;
+}
+.colonne-total {
+  margin-top: auto;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.colonne-jour.jour-vide {
+  border-style: solid;
+}
+.colonne-jour.jour-vide .colonne-tete {
+  background: var(--vide-tete);
+  color: var(--gris-fonce);
+}
+.colonne-jour.jour-ferie .colonne-tete {
+  background: var(--ferie-fonce);
+}
+.colonne-jour.jour-absence .colonne-tete {
+  background: var(--gris-fonce);
+}
+.pastille {
+  align-self: flex-start;
+  font-weight: 600;
+}
+.pastille-repas {
+  background: var(--repas-fond);
+  color: var(--repas-texte);
+}
+.pastille-prime {
+  background: var(--prime-fond);
+  color: var(--prime-texte);
+}
+.pastille-nuit {
+  background: var(--nuit-fond);
+  color: #fff;
+}
+.pastille-dim {
+  background: var(--ferie-fond);
+  color: var(--ferie-fonce);
+}
+
+/* ---------- Fenêtres du bas ---------- */
+.voile {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(28, 31, 36, 0.62);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  animation: apparait 0.15s ease-out;
+}
+.voile-dessus {
+  z-index: 55;
+}
+.feuille {
+  width: 100%;
+  max-width: 560px;
+  max-height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--carte);
+  color: var(--texte);
+  border-radius: 22px 22px 0 0;
+  padding: 10px 16px calc(20px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: monte 0.2s ease-out;
+}
+@keyframes apparait {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes monte {
+  from {
+    transform: translateY(40px);
+    opacity: 0.4;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .voile,
+  .feuille {
+    animation: none;
+  }
+}
+.poignee {
+  width: 40px;
+  height: 5px;
+  flex-shrink: 0;
+  border-radius: 3px;
+  background: var(--gris-clair);
+  align-self: center;
+}
+.saisie-entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.saisie-entete div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.saisie-entete strong {
+  font-size: 20px;
+  font-weight: 700;
+}
+.saisie-entete span {
+  font-size: 13px;
+  color: var(--gris-fonce);
+}
+.bouton-rond {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 22px;
+  background: var(--fond);
+  color: var(--texte);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.segments {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  background: var(--fond);
+  border-radius: var(--rayon);
+  padding: 4px;
+}
+.segments button {
+  height: 40px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--texte-doux);
+  font-size: 14px;
+  font-weight: 500;
+}
+.segments button.actif {
+  background: var(--fonce);
+  color: #fff;
+  font-weight: 600;
+}
+.bloc {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bloc h3,
+.ligne-note label {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gris-fonce);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.heure {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  border: 1.5px solid var(--bord);
+  border-radius: 10px;
+  background: var(--carte);
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.heure:active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.retirer {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  color: var(--gris-fonce);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lien-ajout {
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  padding: 0;
+}
+.compteur {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.compteur > span {
+  font-size: 16px;
+}
+.compteur div {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.compteur button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--fond);
+  font-size: 22px;
+}
+.compteur button:disabled {
+  opacity: 0.4;
+}
+.compteur output {
+  width: 32px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+}
+.ligne-note {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.ligne-note span {
+  font-size: 12px;
+  color: var(--gris-fonce);
+}
+.champ-note {
+  height: 46px;
+  border: 1.5px solid var(--bord);
+  border-radius: 10px;
+  padding: 0 12px;
+  font-size: 16px;
+  width: 100%;
+  background: var(--carte);
+}
+.champ-note:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.deux-boutons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.deux-boutons .bouton-principal {
+  height: 52px;
+}
+.bouton-gris {
+  height: 52px;
+  border: 0;
+  border-radius: var(--rayon-grand);
+  background: var(--fond);
+  color: var(--texte);
+  font-size: 16px;
+  font-weight: 600;
+}
+.alerte {
+  background: #fff4ed;
+  border: 1.5px solid var(--accent);
+  border-radius: var(--rayon);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.alerte p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-appui);
+  line-height: 1.4;
+}
+.centre {
+  text-align: center;
+  margin: 0;
+}
+
+/* ---------- Roulettes (écran 3) ---------- */
+.roulettes-titre {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.roulettes-titre span {
+  font-size: 13px;
+  color: var(--gris-fonce);
+}
+.roulettes-titre strong {
+  font-size: 20px;
+}
+.roulettes {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  height: 250px;
+  padding: 0 40px;
+}
+.roulettes-repere {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 100px;
+  height: 50px;
+  border-radius: var(--rayon);
+  background: var(--fond);
+}
+.roulette {
+  position: relative;
+  height: 250px;
+}
+.roulette-liste {
+  height: 100%;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  padding: 100px 0;
+  outline-offset: -3px;
+}
+.roulette-liste::-webkit-scrollbar {
+  display: none;
+}
+.roulette-ligne {
+  height: 50px;
+  scroll-snap-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  user-select: none;
+}
+.ecart-0 {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--texte);
+}
+.ecart-1 {
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--gris-fonce);
+}
+.ecart-2 {
+  font-size: 18px;
+  color: var(--gris);
+}
+.roulette-unite {
+  position: absolute;
+  right: 2px;
+  top: 114px;
+  font-size: 14px;
+  color: var(--gris-fonce);
+  pointer-events: none;
+}
+
+/* ---------- Choix de la semaine (écran 16) ---------- */
+.feuille-semaines {
+  height: min(820px, 92dvh);
+  padding: 10px 0 0;
+  gap: 0;
+  overflow: hidden;
+}
+.semaines-haut {
+  padding: 0 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-bottom: 1px solid var(--absence-fond);
+}
+.bulles {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.bulles button {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 20px;
+  border: 1.5px solid var(--gris-clair);
+  background: var(--carte);
+  font-size: 15px;
+  font-weight: 600;
+}
+.bulles button.actif {
+  background: var(--fonce);
+  border-color: var(--fonce);
+  color: #fff;
+}
+.coche {
+  position: absolute;
+  top: 6px;
+  right: 7px;
+  width: 16px;
+  height: 16px;
+  border-radius: 8px;
+  background: var(--vert);
+  color: #fff;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Message temporaire ---------- */
+.avis {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 60;
+  max-width: calc(100% - 32px);
+  background: var(--fonce);
+  color: #fff;
+  padding: 12px 16px;
+  border-radius: var(--rayon);
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  animation: apparait 0.15s ease-out;
+}
+
+/* Aperçu de développement : pas d’animation (captures d’écran nettes). */
+.apercu *,
+.apercu *::before {
+  animation: none !important;
+}
+.pastille-veille {
+  background: var(--absence-fond);
+  color: var(--texte-doux);
+}
+
+/* ---------- Horloge façon Android ---------- */
+.horloge-affichage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  font-size: 44px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.horloge-affichage button {
+  border: 0;
+  border-radius: var(--rayon);
+  background: var(--fond);
+  color: var(--texte);
+  font-size: 44px;
+  font-weight: 600;
+  padding: 2px 14px;
+  font-variant-numeric: tabular-nums;
+}
+.horloge-affichage button.actif {
+  background: #fff4ed;
+  color: var(--accent);
+}
+.cadran {
+  width: min(280px, 78vw);
+  height: auto;
+  align-self: center;
+  touch-action: none;
+  user-select: none;
+  cursor: pointer;
+}
+.cadran-fond {
+  fill: var(--fond);
+}
+.cadran-aiguille {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.cadran-centre,
+.cadran-choix {
+  fill: var(--accent);
+}
+.cadran-nombre {
+  font-size: 15px;
+  font-weight: 500;
+  fill: var(--texte);
+  pointer-events: none;
+}
+.cadran-nombre.petit {
+  font-size: 12px;
+  fill: var(--gris-fonce);
+}
+.cadran-nombre.choisi {
+  fill: #fff;
+  font-weight: 700;
+}
+
+/* ---------- Paramètres ---------- */
+.carte-reglages {
+  background: var(--carte);
+  border-radius: var(--rayon-grand);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.carte-reglages h2 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gris-fonce);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.reglage {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.reglage-titre {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.reglage-titre strong {
+  font-size: 16px;
+}
+.reglage-titre span {
+  font-size: 13px;
+  color: var(--gris-fonce);
+}
+.segments-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* ---------- Fiche du jour (version lisible) ---------- */
+.feuille-saisie {
+  background: var(--fond);
+  gap: 12px;
+  padding-bottom: 0;
+}
+.segments-types {
+  background: var(--carte);
+}
+.segments-types button {
+  display: flex;
+  align-items: center;
+}
+.point {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.point-travail {
+  background: var(--accent-vif);
+}
+.point-conge {
+  background: #4f8a5b;
+}
+.point-maladie {
+  background: var(--gris);
+}
+.ajout-creneau {
+  height: 44px;
+  border: 1.5px dashed var(--accent);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+.total-fiche {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: var(--fonce);
+  color: #fff;
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+.total-fiche > span {
+  font-size: 14px;
+  color: var(--gris-clair);
+}
+.total-fiche > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.total-fiche strong {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent-vif);
+  font-variant-numeric: tabular-nums;
+}
+.tuiles-extras {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.tuile-extra {
+  position: relative;
+  border-radius: 14px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 108px;
+  border: 2px solid transparent;
+}
+.tuile-extra-titre {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.tuile-extra-titre svg {
+  flex-shrink: 0;
+}
+.tuile-repas {
+  background: var(--repas-fond);
+  color: var(--repas-texte);
+}
+.tuile-repas.active {
+  border-color: var(--repas-texte);
+}
+.tuile-prime {
+  background: var(--prime-fond);
+  color: var(--prime-texte);
+  cursor: pointer;
+}
+.tuile-prime.active {
+  border-color: var(--prime-texte);
+}
+.mini-compteur {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.mini-compteur button {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.75);
+  color: inherit;
+  font-size: 22px;
+  font-weight: 600;
+}
+.mini-compteur button:disabled {
+  opacity: 0.4;
+}
+.mini-compteur output {
+  font-size: 24px;
+  font-weight: 700;
+}
+.tuile-prime input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.grosse-case {
+  align-self: flex-end;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 2px solid currentColor;
+  background: rgba(255, 255, 255, 0.75);
+  color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tuile-prime input:checked ~ .grosse-case {
+  background: var(--prime-texte);
+  border-color: var(--prime-texte);
+  color: #fff;
+}
+.tuile-prime input:focus-visible ~ .grosse-case {
+  outline: 3px solid var(--accent-vif);
+  outline-offset: 2px;
+}
+.ligne-note label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.barre-actions {
+  position: sticky;
+  bottom: 0;
+  margin: 0 -16px;
+  padding: 10px 16px calc(14px + env(safe-area-inset-bottom));
+  background: var(--fond);
+  border-top: 1px solid var(--bord);
+  z-index: 1;
+}
+.barre-actions .bouton-gris {
+  background: var(--carte);
+  border: 1.5px solid var(--bord);
+}
+
+/* ---------- Fenêtre centrée, appli floutée derrière ---------- */
+.voile-centre {
+  justify-content: center;
+  padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+  background: rgba(28, 31, 36, 0.4);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.voile-centre > .feuille {
+  border-radius: 22px;
+  padding-top: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+.voile-centre > .feuille .barre-actions {
+  padding-bottom: 14px;
+}
+.ajout-creneau.premier {
+  height: 56px;
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+  font-size: 16px;
+  box-shadow: 0 6px 16px rgba(194, 65, 12, 0.3);
+}
+.segments-types button {
+  justify-content: center;
+  padding: 0 4px;
+  font-size: 13.5px;
+  white-space: nowrap;
+  gap: 5px;
+}
+
+/* =====================================================================
+   Semaine — même style que la fiche du jour
+   ===================================================================== */
+.jour {
+  border-radius: 16px;
+  gap: 12px;
+}
+.jour-date {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--fonce);
+  color: #fff;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.05;
+  align-self: flex-start;
+}
+.jour-date small {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--accent-vif);
+}
+.jour-ferie .jour-date {
+  background: var(--ferie-fonce);
+}
+.jour-absence .jour-date {
+  background: var(--gris-fonce);
+}
+.jour-ferie .jour-date small,
+.jour-absence .jour-date small {
+  color: #fff;
+  opacity: 0.85;
+}
+.jour-vide {
+  box-shadow: none;
+}
+.jour-vide .jour-date {
+  background: var(--vide-tete);
+  color: var(--gris-fonce);
+}
+.jour-vide .jour-date small {
+  color: var(--gris-fonce);
+}
+.jour-plus {
+  margin-left: auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 16px;
+  border: 1.5px dashed var(--gris-clair);
+  color: var(--gris);
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.jour-contenu {
+  gap: 5px;
+}
+.jour-creneaux {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+.jour-creneaux span {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: var(--fond);
+}
+.jour-ferie .jour-creneaux span {
+  background: rgba(255, 255, 255, 0.7);
+}
+.jour-pastilles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.pastille {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 10px;
+}
+.colonne-corps .pastille {
+  font-size: 10px;
+  padding: 2px 6px;
+}
+.jour-note {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--texte-doux);
+}
+.jour-note svg {
+  flex-shrink: 0;
+}
+.jour-total {
+  font-size: 17px;
+  align-self: center;
+}
+
+.totaux-semaine {
+  border-radius: 16px;
+}
+.totaux-semaine .total-fiche strong {
+  font-size: 26px;
+}
+
+/* Horizontal : jour d'aujourd'hui repéré */
+.colonne-corps .jour-note svg {
+  display: none;
+}
+
+/* ---------- Semaine : bulles d'action, volet des totaux, cadres contrastés ---------- */
+.bulles-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-start;
+}
+.bulle {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 18px;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.bulle-normale {
+  border: 1.5px solid var(--accent);
+  background: var(--carte);
+  color: var(--accent);
+}
+.bulle-export {
+  margin-left: auto;
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+}
+.bulle:active {
+  transform: scale(0.97);
+}
+.jour {
+  border: 2px solid #b9bdc3;
+  box-shadow: none;
+  min-height: 72px;
+  padding: 12px 14px 12px 12px;
+}
+.jour-vide {
+  border: 2px dashed #b9bdc3;
+  min-height: 72px;
+}
+.totaux-semaine {
+  border: 2px solid #b9bdc3;
+  box-shadow: none;
+  padding: 0;
+  overflow: hidden;
+  gap: 0;
+}
+.total-volet {
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  text-align: left;
+  padding: 12px 14px;
+}
+.chevron {
+  display: flex;
+  color: var(--gris-clair);
+  transition: transform 0.15s;
+}
+.totaux-semaine.ouvert .chevron {
+  transform: rotate(180deg);
+}
+/* =====================================================================
+   Carte du jour (vue verticale) — version de référence
+   [date] | créneaux (le plus important) | petites pastilles | total
+   ===================================================================== */
+.semaine-entete {
+  padding-bottom: 12px;
+  gap: 10px;
+}
+.semaine-corps {
+  padding-top: 10px;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  gap: 10px;
+}
+.liste-jours {
+  gap: 6px;
+}
+.jour,
+.jour-vide {
+  height: var(--h-jour, 76px);
+  min-height: 0;
+  padding: 0;
+  gap: 0;
+  align-items: stretch;
+  overflow: hidden;
+}
+.jour .jour-date {
+  width: 46px;
+  height: auto;
+  align-self: stretch;
+  border-radius: 0;
+  box-shadow: none;
+}
+.jour-date b {
+  font-size: 20px;
+}
+.jour-vide .jour-plus {
+  align-self: center;
+  margin-right: 14px;
+}
+.jour-corps {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) 60px;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 4px 8px 4px 8px;
+  overflow: hidden;
+}
+/* Créneaux : grands, fond gris arrondi, bien espacés quand il y en a 2 */
+.jour-gauche {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 4px;
+  padding-right: 8px;
+  min-width: 0;
+}
+.jour-gauche.n2 {
+  gap: 8px;
+}
+.jour-gauche.n3 {
+  gap: 2px;
+}
+.jour-creneau {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 2px 8px;
+  border-radius: 9px;
+  background: #ecedef;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.jour-gauche.n3 .jour-creneau {
+  font-size: 14.5px;
+  line-height: 1.12;
+  padding: 1px 7px;
+}
+.jour-ferie .jour-creneau {
+  background: rgba(255, 255, 255, 0.75);
+}
+.jour-gauche .jour-etiquette,
+.jour-gauche .jour-info {
+  align-self: flex-start;
+}
+.jour-gauche .jour-info {
+  font-size: 13px;
+}
+/* Pastilles : petites, l'une sous l'autre ; au-delà de 3, deux par ligne */
+.jour-milieu {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: stretch;
+  border-left: 1.5px solid var(--bord);
+  padding: 0 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+.jour-ferie .jour-milieu,
+.jour-absence .jour-milieu {
+  border-left-color: rgba(28, 31, 36, 0.15);
+}
+/* ---------- 3 zones fixes : créneaux 45 % | pastilles 35 % | total 20 % ---------- */
+.jour-zones > span {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 4px 6px;
+}
+.zone-pastilles,
+.zone-total {
+  border-left: 1.5px solid var(--bord);
+}
+.jour-ferie .zone-pastilles,
+.jour-ferie .zone-total,
+.jour-absence .zone-pastilles,
+.jour-absence .zone-total {
+  border-left-color: rgba(28, 31, 36, 0.15);
+}
+.jour-vide .zone-pastilles,
+.jour-vide .zone-total {
+  border-left: 1.5px dashed #c9ccd1;
+}
+/* Créneaux */
+.zone-creneaux {
+  gap: 4px;
+}
+.zone-creneaux .jour-creneau {
+  white-space: nowrap;
+}
+.zone-creneaux .jour-etiquette {
+  font-size: 11px;
+  text-align: center;
+}
+.zone-creneaux .jour-info {
+  font-size: 12.5px;
+  text-align: center;
+}
+.zone-creneaux .jour-note {
+  max-width: 100%;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--texte-doux);
+  white-space: nowrap;
+}
+.zone-creneaux.n2:has(.jour-note) {
+  gap: 3px;
+}
+.zone-creneaux .jour-note > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 3px;
+}
+.zone-creneaux .jour-plus {
+  margin: 0;
+}
+/* Total */
+.zone-total small {
+  font-size: 9px;
+  font-weight: 500;
+  font-style: italic;
+  text-align: center;
+  line-height: 1.15;
+  white-space: normal;
+}
+/* Séparateurs : traits courts (ne touchent pas le haut ni le bas), absents sur les jours vides */
+.zone-pastilles,
+.zone-total,
+.jour-vide .zone-pastilles,
+.jour-vide .zone-total {
+  border-left: 0;
+  position: relative;
+}
+.zone-pastilles::before,
+.zone-total::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  border-left: 1.5px solid var(--bord);
+}
+.jour-ferie .zone-pastilles::before,
+.jour-ferie .zone-total::before,
+.jour-absence .zone-pastilles::before,
+.jour-absence .zone-total::before {
+  border-left-color: rgba(28, 31, 36, 0.15);
+}
+
+/* Note du jour : dans le bloc des pastilles, sous elles */
+.zone-pastilles {
+  gap: 3px;
+}
+.zone-pastilles .jour-note {
+  max-width: 100%;
+  display: flex;
+  gap: 3px;
+}
+
+/* Bloc créneaux — version C validée : étiquette grise marquée avec fin contour, sans zéro devant */
+.zone-creneaux .jour-creneau {
+  font-size: 18px;
+  padding: 2px 7px;
+}
+.jour-ferie .zone-creneaux .jour-creneau {
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 0 0 1px rgba(29, 63, 153, 0.25);
+}
+@media (max-width: 375px) {
+  .zone-creneaux .jour-creneau {
+    font-size: 16.5px;
+    padding: 2px 6px;
+  }
+}
+/* Même taille de texte pour 1, 2 ou 3 créneaux ; avec 3, plus de marges en hauteur et écart de 4 px */
+.zone-creneaux.n3 {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  gap: 4px;
+}
+.zone-creneaux.n3 .jour-creneau {
+  font-size: 18px;
+  line-height: 1.08;
+  padding: 0 7px;
+}
+@media (max-width: 375px) {
+  .zone-creneaux.n3 .jour-creneau {
+    font-size: 16.5px;
+    padding: 0 6px;
+  }
+}
+/* Créneaux : un cran plus petit (17 px ; 15,5 px sur téléphone étroit), même taille pour 1, 2 ou 3 */
+/* Créneau : début | tiret | fin en largeurs fixes → tiret aéré, centré et aligné sur tous les jours */
+.zone-creneaux .jour-creneau {
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  border-radius: 8px;
+  background: #e1e3e7;
+  box-shadow: inset 0 0 0 1px #cfd2d6;
+  display: inline-flex;
+  align-items: baseline;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+.jour-creneau .tiret {
+  margin: 0 0.2em;
+}
+/* 2 créneaux : écart augmenté d'un cran */
+.zone-creneaux.n2 {
+  gap: 10px;
+}
+/* Heure de départ calée à gauche, heure de fin calée à droite (le tiret reste aligné) */
+.jour-creneau .h-debut {
+  text-align: left;
+}
+.jour-creneau .h-fin {
+  text-align: right;
+}
+/* Zéro invisible : « 8:30 » prend la place de « 08:30 » */
+.zero-cache {
+  visibility: hidden;
+}
+.jour-creneau .h-debut,
+.jour-creneau .h-fin {
+  width: auto;
+  text-align: left;
+}
+/* Créneaux : encore un cran plus petit (16 px ; 14,5 px sur téléphone étroit) */
+.zone-creneaux .jour-creneau,
+.zone-creneaux.n3 .jour-creneau {
+  font-size: 16px;
+}
+@media (max-width: 375px) {
+  .zone-creneaux .jour-creneau,
+  .zone-creneaux.n3 .jour-creneau {
+    font-size: 14.5px;
+  }
+}
+/* Cadre des cartes de jour un peu plus foncé */
+.jour {
+  border-color: #8e939b;
+}
+.jour-vide {
+  border-color: #a3a7ae;
+}
+.jour-ferie {
+  border-color: #6f88c9;
+}
+.jour-absence {
+  border-color: #7d828a;
+}
+/* Aujourd'hui : plus de cadre orange (ressemblait à une sélection), un petit rond orange sous la date */
+.jour.aujourdhui {
+  outline-offset: -2px;
+  border-color: #8e939b;
+  outline: none;
+  box-shadow: none;
+}
+.jour-ferie.aujourdhui {
+  border-color: #6f88c9;
+}
+.jour-absence.aujourdhui {
+  border-color: #7d828a;
+}
+.jour-vide.aujourdhui {
+  border-color: #a3a7ae;
+}
+.jour.aujourdhui .jour-date::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin-top: 3px;
+  border-radius: 50%;
+  background: var(--accent-vif);
+}
+.colonne-jour.aujourdhui {
+  border: 1px solid var(--gris-clair);
+}
+.colonne-jour.jour-ferie.aujourdhui {
+  border-color: var(--ferie-bord);
+}
+.jour.aujourdhui .jour-date {
+  box-shadow: none;
+}
+/* Vue horizontale : les colonnes ne prennent pas la hauteur fixe des cartes verticales */
+.colonne-jour,
+.colonne-jour.jour-vide {
+  height: auto;
+  min-height: 0;
+}
+/* Zones : pastilles très légèrement élargies (créneaux 43 % | pastilles 38 % | total 19 %) */
+
+/* Bloc pastilles — version C validée : grille 2 × 2 à places fixes */
+
+/* Bloc pastilles — version B validée : largeur du bloc, icône à gauche, valeur à droite */
+
+/* Bloc pastilles — version D validée : petits ronds + valeur dessous, calés en haut du bloc */
+/* Chaque rond a une place égale : les valeurs ne se touchent jamais */
+/* Ronds de taille fixe, espace fixe entre eux */
+
+/* Bloc pastilles — bandeau de couleur collé juste sous le bord haut (cadre visible) */
+.jour-zones {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  align-items: stretch;
+  grid-template-columns: 42% 40% 18%;
+}
+.bandeau-pastilles {
+  display: flex;
+  justify-content: center;
+}
+.segment {
+  min-width: 27px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+}
+.segment-couleur {
+  height: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.segment-couleur svg {
+  width: 11px;
+  height: 11px;
+}
+.segment + .segment .segment-couleur {
+  box-shadow: inset 1.5px 0 0 rgba(255, 255, 255, 0.85);
+}
+.segment:first-child .segment-couleur {
+  border-bottom-left-radius: 9px;
+}
+.segment:last-child .segment-couleur {
+  border-bottom-right-radius: 9px;
+}
+.segment-couleur .tuile-lettre {
+  font-size: 10.5px;
+  font-weight: 800;
+}
+.segment b {
+  text-align: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  padding: 0 1px;
+  font-variant-numeric: tabular-nums;
+}
+.zone-total {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 4px 2px !important;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  padding-left: 1px !important;
+  padding-right: 1px !important;
+}
+@media (max-width: 375px) {
+  .segment b {
+    font-size: 9.5px;
+    letter-spacing: -0.02em;
+  }
+}
+@media (max-width: 375px) {
+  .zone-total {
+    font-size: 14px;
+  }
+  .segment {
+    min-width: 25px;
+  }
+}
+/* Note du jour : remontée sous le bandeau, mêmes caractères que les valeurs des pastilles */
+.jour-zones > .zone-pastilles {
+  padding-top: 1px;
+  padding-bottom: 6px;
+  padding-left: 4px;
+  padding-right: 4px;
+  justify-content: flex-start;
+  gap: 5px;
+}
+.zone-pastilles .jour-note {
+  font-size: 10.5px;
+  color: var(--texte);
+}
+.zone-pastilles .jour-note svg {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+}
+@media (max-width: 375px) {
+  .zone-pastilles .jour-note {
+    font-size: 9.5px;
+  }
+}
+/* Note du jour : centrée en hauteur entre le bandeau et le bas de la carte, sans crayon */
+.zone-pastilles .jour-note {
+  flex: 1;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Note du jour : ligne à toucher dans la fiche, saisie dans une petite fenêtre en haut de l'écran */
+.titre-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gris-fonce);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.bouton-note {
+  text-align: left;
+  color: var(--texte);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bouton-note.vide {
+  color: var(--gris);
+}
+.voile-centre:has(.feuille-note) {
+  justify-content: flex-start;
+  padding-top: calc(14vh + env(safe-area-inset-top));
+}
+.feuille-note {
+  gap: 10px;
+  padding-bottom: 16px;
+}
+.saisie-note {
+  display: flex;
+  gap: 8px;
+}
+.saisie-note .champ-note {
+  flex: 1;
+  min-width: 0;
+}
+.saisie-note .bouton-principal {
+  width: auto;
+  height: 46px;
+  padding: 0 16px;
+  flex-shrink: 0;
+}
+/* Horloge et roulettes : fenêtre centrée, un peu moins large */
+.voile-centre > .feuille-horloge,
+.voile-centre > .feuille-roulettes {
+  max-width: 400px;
+  padding-bottom: 16px;
+}
+
+/* En-tête de la semaine sur une seule ligne : [‹ Semaine N ▾ ›] … [compte][paramètres] */
+.semaine-entete.entete-ligne {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: calc(12px + env(safe-area-inset-top)) 12px 12px;
+}
+.navigation-semaine {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+.navigation-semaine .titre-semaine {
+  padding: 2px 6px;
+  align-items: center;
+}
+.navigation-semaine .titre-semaine strong {
+  font-size: 19px;
+  white-space: nowrap;
+}
+.navigation-semaine .titre-semaine span {
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+.entete-ligne .boutons-haut {
+  gap: 6px;
+  flex-shrink: 0;
+}
+.entete-ligne .bouton-carre {
+  width: 40px;
+  height: 40px;
+}
+
+/* Volet « Total semaine » — version E validée : liste sobre en 2 colonnes (comme un relevé de paie) */
+.liste-compteurs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 18px;
+  padding: 6px 14px 10px;
+}
+.liste-compteurs div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 6px 0;
+  border-bottom: 1px dotted var(--bord);
+  font-size: 13.5px;
+}
+.liste-compteurs div:nth-last-child(-n + 2):nth-child(odd),
+.liste-compteurs div:last-child {
+  border-bottom: 0;
+}
+.liste-compteurs span {
+  color: var(--gris-fonce);
+}
+.liste-compteurs b {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Note du jour (50 caractères) : jusqu'à 3 lignes sous le bandeau de pastilles */
+.zone-pastilles .jour-note {
+  font-weight: 700;
+  font-style: normal;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.15;
+}
+.zone-pastilles .jour-note > span {
+  min-width: 0;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  white-space: normal;
+  padding-right: 0;
+}
+
+/* Total semaine : fenêtre centrée avec titre et croix */
+.voile-centre > .feuille-total {
+  max-width: 420px;
+  padding: 16px;
+  gap: 12px;
+}
+.entete-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.entete-total div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.entete-total strong {
+  font-size: 20px;
+}
+.entete-total span {
+  font-size: 13px;
+  color: var(--gris-fonce);
+}
+.feuille-total .total-fiche strong {
+  font-size: 28px;
+}
+.feuille-total .liste-compteurs {
+  padding: 0 2px;
+}
+.totaux-semaine .chevron {
+  transform: none !important;
+}
+
+/* =====================================================================
+   Vue horizontale (téléphone tourné) — même style que la vue verticale
+   ===================================================================== */
+.semaine-h-entete {
+  min-height: 54px;
+  padding: env(safe-area-inset-top) 12px 0;
+  gap: 8px;
+}
+.semaine-h-entete .titre-semaine.en-ligne {
+  padding: 2px 4px;
+}
+.semaine-h-entete .titre-semaine.en-ligne strong {
+  font-size: 18px;
+}
+.semaine-h-entete .bulle {
+  height: 34px;
+  font-size: 13px;
+}
+.semaine-h-entete .bulle-normale {
+  background: transparent;
+  border-color: var(--accent-vif);
+  color: var(--accent-vif);
+}
+.semaine-h-entete .bulle-export {
+  margin-left: 0;
+}
+.semaine-h-entete .bouton-carre {
+  width: 38px;
+  height: 38px;
+}
+.colonnes-jours {
+  padding: 8px 10px;
+  gap: 6px;
+}
+.colonne-jour,
+.colonne-jour.jour-vide,
+.colonne-jour.aujourdhui {
+  border: 2px solid #8e939b;
+  border-radius: 14px;
+  background: var(--carte);
+}
+.colonne-jour.jour-vide {
+  border: 2px dashed #a3a7ae;
+  background: transparent;
+}
+.colonne-jour.jour-ferie {
+  border-color: #6f88c9;
+  background: var(--ferie-fond);
+}
+.colonne-jour.jour-absence {
+  border-color: #7d828a;
+  background: var(--absence-fond);
+}
+.colonne-tete {
+  padding: 4px 8px;
+}
+.colonne-tete small {
+  color: var(--accent-vif);
+}
+.colonne-jour.jour-ferie .colonne-tete small,
+.colonne-jour.jour-absence .colonne-tete small {
+  color: #fff;
+  opacity: 0.85;
+}
+.colonne-jour.jour-vide .colonne-tete small {
+  color: var(--gris-fonce);
+}
+.colonne-vide {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gris);
+  font-size: 20px;
+}
+.colonne-corps {
+  padding: 6px 5px;
+  gap: 5px;
+  align-items: center;
+}
+.colonne-creneaux {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.colonne-creneaux .jour-creneau {
+  display: inline-flex;
+  align-items: baseline;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 7px;
+  background: #e1e3e7;
+  box-shadow: inset 0 0 0 1px #cfd2d6;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.colonne-creneaux .tiret {
+  margin: 0 0.15em;
+}
+.colonne-jour.jour-ferie .colonne-creneaux .jour-creneau {
+  background: rgba(255, 255, 255, 0.85);
+}
+.colonne-corps .jour-etiquette {
+  align-self: flex-start;
+}
+.colonne-corps .bandeau-pastilles {
+  margin-top: 2px;
+}
+.colonne-note {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.15;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+.colonne-total {
+  align-self: flex-end;
+  font-size: 16px;
+}
+.colonne-total small {
+  font-size: 9px;
+  font-style: italic;
+  font-weight: 500;
+}
+.colonne-jour.aujourdhui .colonne-tete b::after {
+  content: '';
+  display: inline-block;
+  margin-left: 5px;
+  vertical-align: middle;
+  border-radius: 50%;
+  background: var(--accent-vif);
+  width: 6px;
+  height: 6px;
+}
+/* Barre du total : résumé des compteurs sur la même ligne */
+.semaine-h .totaux-semaine {
+  margin: 0 10px calc(8px + env(safe-area-inset-bottom));
+  border: 0;
+}
+.semaine-h .total-volet {
+  padding: 8px 14px;
+  border-radius: 14px;
+}
+.semaine-h .total-volet strong {
+  font-size: 20px;
+}
+.resume-compteurs b.nul {
+  color: #6b717b;
+  font-weight: 500;
+}
+.colonne-corps .segment {
+  min-width: 23px;
+}
+.colonne-corps .segment b {
+  font-size: 9.5px;
+  letter-spacing: -0.02em;
+}
+.resume-compteurs b {
+  color: #fff;
+  font-weight: 700;
+  font-size: 12.5px;
+}
+.resume-compteurs {
+  flex: 1;
+  display: flex;
+  row-gap: 2px;
+  color: var(--gris-clair);
+  flex-wrap: nowrap;
+  font-size: 11px;
+  overflow: hidden;
+  white-space: nowrap;
+  justify-content: space-evenly;
+  column-gap: 8px;
+}
+
+/* Fiche du jour : un peu plus de contraste entre les cases et le fond de la fenêtre */
+.feuille-saisie,
+.feuille-saisie .barre-actions {
+  background: #e8e8e3;
+}
+.feuille-saisie .segments-types {
+  box-shadow: 0 0 0 1px #d6d6d0, 0 1px 2px rgba(28, 31, 36, 0.06);
+}
+
+/* Choisir une semaine : même contraste que la fiche du jour */
+.feuille-semaines,
+.feuille-semaines .semaines-haut {
+  background: #e8e8e3;
+}
+.feuille-semaines .semaines-haut {
+  border-bottom-color: #d6d6d0;
+}
+.feuille-semaines .bulles button:not(.actif) {
+  border-color: #d6d6d0;
+}
+
+/* Écran Semaine et fenêtre « Total semaine » : même contraste fond / cases que la fiche du jour */
+.ecran-semaine {
+  background: #e8e8e3;
+}
+.jour-vide,
+.colonne-jour.jour-vide {
+  background: rgba(255, 255, 255, 0.35);
+}
+.feuille-total {
+  background: #e8e8e3;
+}
+.feuille-total .carte-liste {
+  background: var(--carte);
+  border-radius: 14px;
+  padding: 4px 12px !important;
+  box-shadow: 0 0 0 1px #d6d6d0, 0 1px 2px rgba(28, 31, 36, 0.06);
+}
+
+/* =====================================================================
+   Style général (validé le 18/11/2026) : fond de page gris légèrement foncé,
+   cases blanches avec un fin contour. À utiliser pour tous les écrans.
+   ===================================================================== */
+.ecran-clair,
+.fond-clair {
+  background: var(--fond-page);
+}
+.carte-reglages {
+  box-shadow: 0 0 0 1px var(--contour-case), 0 1px 2px rgba(28, 31, 36, 0.06);
+}
+.ecran-clair .champ input,
+.ecran-clair .champ select,
+.ecran-clair .cases span {
+  border-color: var(--contour-case);
+}
+.ecran-clair .info {
+  box-shadow: 0 0 0 1px #cfd8ea;
+}
+.ecran-clair .question {
+  box-shadow: 0 0 0 1px var(--contour-case);
+}
+.carte-reglages .segments {
+  background: var(--fond-page);
+}
+
+/* =====================================================================
+   Étape 3 — Écran d'export (maquette 4) et logo « Rendue »
+   ===================================================================== */
+.ecran-export .contenu {
+  gap: 12px;
+}
+.liste-export {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ligne-export {
+  border: 0;
+  border-radius: 14px;
+  background: var(--carte);
+  box-shadow: 0 0 0 1px var(--contour-case), 0 1px 2px rgba(28, 31, 36, 0.06);
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  color: var(--texte);
+}
+.ligne-export-titre {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ligne-export-titre strong {
+  font-size: 16px;
+}
+.ligne-export-titre span {
+  font-size: 13px;
+  color: var(--gris-fonce);
+}
+.ligne-interrupteur {
+  position: relative;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+.ligne-interrupteur .reglage-titre {
+  flex: 1;
+}
+.ligne-interrupteur input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.interrupteur {
+  width: 52px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  background: var(--gris-clair);
+  position: relative;
+  transition: background 0.15s;
+}
+.interrupteur::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 26px;
+  height: 26px;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: left 0.15s;
+}
+.ligne-interrupteur input:checked ~ .interrupteur {
+  background: var(--accent);
+}
+.ligne-interrupteur input:checked ~ .interrupteur::after {
+  left: 23px;
+}
+.ligne-interrupteur input:focus-visible ~ .interrupteur {
+  outline: 3px solid var(--accent-vif);
+  outline-offset: 2px;
+}
+.pied-export {
+  position: sticky;
+  bottom: 0;
+  background: var(--fond-page);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.voile-centre > .feuille-question {
+  max-width: 420px;
+  padding: 16px;
+  gap: 12px;
+}
+.feuille-question .aide {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--texte-doux);
+}
+.titre-semaine span {
+  display: inline-flex;
+  align-items: center;
+}
+.rendue-titre {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-weight: 700;
+  margin-left: 4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 8px;
+  justify-content: center;
+  background: var(--vert);
+  color: #fff;
+}
+.navigation-semaine .titre-semaine {
+  min-width: 0;
+}
+
+/* Fenêtre « Ajouter un horaire » : départ et fin dans la même fenêtre */
+.voile-centre > .feuille-creneau {
+  max-width: 400px;
+  padding-bottom: 16px;
+}
+.deux-horaires {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.deux-horaires button {
+  height: 60px;
+  border: 2px solid var(--contour-case);
+  border-radius: 12px;
+  background: var(--carte);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.deux-horaires small {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--gris-fonce);
+}
+.deux-horaires b {
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.deux-horaires button.actif {
+  border-color: var(--accent);
+  background: #fff4ed;
+}
+.deux-horaires button.actif b {
+  color: var(--accent);
+}
+.feuille-creneau .horloge-affichage button {
+  font-size: 26px;
+  padding: 0 10px;
+}
+.feuille-creneau .horloge-affichage {
+  font-size: 26px;
+}
+
+/* Jours pas encore remplis : mêmes séparateurs, bulle grise « Ajouter horaire » dans la zone des créneaux */
+.jour-vide .zone-pastilles::before,
+.jour-vide .zone-total::before {
+  display: block;
+  border-left: 1.5px solid var(--bord);
+}
+.bulle-ajout {
+  border: 0;
+  border-radius: 14px;
+  background: #e1e3e7;
+  box-shadow: inset 0 0 0 1px #cfd2d6;
+  color: var(--texte-doux);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.bulle-ajout:active {
+  background: #d4d6db;
+}
+.jour-vide {
+  cursor: pointer;
+}
+.colonne-vide .bulle-ajout {
+  font-size: 11.5px;
+  padding: 5px 9px;
+}
+
+/* Jour vide : « Habituel » dans la petite case de droite */
+.bulle-habituel {
+  font-size: 10px;
+  padding: 5px 4px;
+  border-radius: 10px;
+  letter-spacing: -0.01em;
+}
+.zone-pastilles .bulle-ajout {
+  align-self: center;
+}
+.jour-vide .zone-pastilles {
+  justify-content: center !important;
+  padding-top: 0 !important;
+}
+.colonne-vide {
+  flex-direction: column;
+  gap: 6px;
+}
+@media (max-width: 375px) {
+  .bulle-habituel {
+    font-size: 9.5px;
+    padding: 5px 3px;
+  }
+}
+/* Fenêtre à 2 créneaux */
+.creneaux-fenetre {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.creneaux-fenetre .deux-horaires button {
+  height: 50px;
+}
+.creneaux-fenetre .deux-horaires b {
+  font-size: 19px;
+}
+.creneaux-fenetre .retirer {
+  width: 28px;
+  height: 28px;
+}
+.creneaux-fenetre .ajout-creneau {
+  height: 40px;
+}
+.feuille-creneau .cadran {
+  width: min(250px, 66vw);
+}
+/* Fenêtre « Ajouter un horaire » sans libellés de créneau */
+.ligne-creneau-fenetre {
+  display: grid;
+  align-items: center;
+  gap: 6px;
+  grid-template-columns: 1fr 28px;
+  padding-left: 28px;
+}
+
+/* « Auto » : même taille de texte que « Ajouter horaire » et « Détails » */
+.bulle-habituel,
+.liste-jours .bulle-habituel {
+  font-size: 13.5px;
+  padding: 6px 7px;
+  letter-spacing: 0;
+}
+@media (max-width: 375px) {
+  .bulle-habituel,
+  .liste-jours .bulle-habituel {
+    font-size: 13.5px;
+    padding: 6px 5px;
+  }
+}
+/* Fiche du jour : créneaux dans une seule case, style de la fenêtre « Ajouter un horaire » */
+
+/* =====================================================================
+   Fiche du jour — même allure que la fenêtre « Ajouter un horaire » (19/11/2026)
+   Fond blanc, aucune case autour des éléments, date en petit en haut.
+   ===================================================================== */
+.voile-centre > .feuille.fiche-simple,
+.fiche-simple .barre-actions {
+  background: var(--carte);
+}
+.voile-centre > .feuille.fiche-simple {
+  max-width: 420px;
+  padding-top: 14px;
+  gap: 12px;
+}
+.fiche-simple .barre-actions {
+  border-top: 0;
+  margin: 0 -16px;
+  padding-top: 6px;
+}
+.fiche-simple .segments-types {
+  background: var(--fond);
+  box-shadow: none;
+}
+.fiche-simple .creneaux-fenetre .ligne-creneau-fenetre {
+  grid-template-columns: 1fr 34px;
+  padding-left: 34px;
+}
+.fiche-simple .tuiles-extras .tuile-extra {
+  min-height: 96px;
+}
+.bloc-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.info-absence {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--texte-doux);
+  text-align: center;
+}
+
+/* Changement de semaine : petit glissement (balayage ou flèches) */
+@media (prefers-reduced-motion: reduce) {
+  .glisse-suivante,
+  .glisse-precedente {
+    animation: none;
+  }
+}
+.ecran-semaine {
+  overflow-x: hidden;
+}
+.liste-normale {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+.liste-normale li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px dotted var(--bord);
+  font-size: 13.5px;
+}
+.liste-normale li:last-child {
+  border-bottom: 0;
+}
+.liste-normale span {
+  color: var(--gris-fonce);
+}
+.liste-normale b {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.bouton-afficher {
+  height: 54px;
+}
+
+/* « Ma feuille » : bouton rendue à droite de chaque semaine, choix d'affichage */
+.bouton-rendue {
+  flex-shrink: 0;
+  width: 58px;
+  height: 44px;
+  border: 1.5px solid #c9ccd1;
+  border-radius: 12px;
+  background: #eceef0;
+  color: #c0392b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+}
+.bouton-rendue small {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--gris-fonce);
+}
+.bouton-rendue.rendue {
+  background: var(--vert);
+  border-color: var(--vert);
+  color: #fff;
+}
+.bouton-rendue.rendue small {
+  color: #fff;
+}
+.ligne-export {
+  min-height: 58px;
+  cursor: pointer;
+}
+.choix-affichage {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.choix-affichage button {
+  border: 1.5px solid var(--contour-case);
+  border-radius: 14px;
+  background: var(--carte);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+}
+.choix-affichage button strong {
+  font-size: 16px;
+}
+.choix-affichage button span {
+  font-size: 12.5px;
+  color: var(--gris-fonce);
+}
+.choix-affichage button.principal {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.choix-affichage button.principal span {
+  color: #ffe7da;
+}
+
+/* Mon compte */
+.lien-supprimer {
+  align-self: center;
+  border: 0;
+  background: none;
+  color: var(--erreur);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 6px;
+}
+.bouton-danger {
+  height: 52px;
+  border: 0;
+  border-radius: var(--rayon-grand);
+  background: var(--erreur);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+}
+.bouton-danger:disabled {
+  opacity: 0.45;
+}
+.code-suppression {
+  display: flex;
+  justify-content: center;
+}
+
+/* Semaine rendue : mois de paie en 3 lettres sous la coche (20/11/2026) */
+.bouton-rendue.rendue small {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+.choix-mois {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 4px 0 14px;
+}
+.choix-mois button {
+  border: 1.5px solid var(--contour-case);
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px 4px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--texte, #1c1f24);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.choix-mois button small {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--gris-fonce);
+}
+.choix-mois button.actif {
+  border-color: var(--orange, #c2410c);
+  background: #fff4ec;
+  color: var(--orange, #c2410c);
+}
+
+/* Ma feuille : semaine choisie = ligne légèrement teintée (plus de case à cocher, 20/11/2026) */
+.ligne-export:not(.cochee) {
+  opacity: 1;
+}
+.ligne-export.cochee {
+  background: #fdf0e6;
+  box-shadow: 0 0 0 1.5px #f2b58c, 0 1px 2px rgba(28, 31, 36, 0.06);
+}
+
+/* Choisir une semaine : une ligne par semaine avec son résumé (20/11/2026) */
+.semaines-liste {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 16px calc(20px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ligne-semaine {
+  border: 1.5px solid #d6d6d0;
+  border-radius: 12px;
+  background: #fff;
+  display: grid;
+  align-items: center;
+  font: inherit;
+  color: inherit;
+}
+.ligne-semaine-titre {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.ligne-semaine-titre > span {
+  font-size: 12px;
+  color: var(--gris-fonce);
+}
+.ligne-semaine-titre em {
+  font-style: normal;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--accent-vif);
+}
+.ligne-semaine .rendue-titre {
+  margin: 0;
+}
+.resume-semaine {
+  min-width: 0;
+}
+.puce-semaine {
+  display: inline-flex;
+  align-items: center;
+}
+.ligne-semaine.en-cours {
+  border-color: var(--accent-vif);
+}
+.ligne-semaine.affichee {
+  background: var(--fonce);
+  border-color: var(--fonce);
+  color: #fff;
+}
+.ligne-semaine.affichee .ligne-semaine-titre > span {
+  color: var(--gris-clair);
+}
+.ligne-semaine-titre strong {
+  font-size: 14px;
+}
+.ligne-semaine.affichee .puce-semaine.pastille-nuit {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+
+/* Choisir une semaine : pastilles à place fixe, alignées, + petite case œil (20/11/2026) */
+.resume-semaine {
+  display: grid;
+  align-items: center;
+}
+.place-puce {
+  display: flex;
+  justify-content: center;
+}
+.bouton-oeil {
+  border: 1.5px solid #d6d6d0;
+  border-radius: 9px;
+  background: #f4f4f1;
+  color: var(--gris-fonce);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.ligne-semaine.affichee .bouton-oeil {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #fff;
+}
+.puce-semaine svg {
+  width: 11px;
+  height: 11px;
+}
+.puce-semaine .tuile-lettre {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-size: 9px;
+  line-height: 11px;
+}
+
+/* Choisir une semaine : 5 pastilles identiques quasi collées (4 compteurs + total gris), chiffres à la taille de « Semaine » (20/11/2026) */
+.ligne-semaine-titre > span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.resume-semaine {
+  padding-right: 0;
+}
+.place-puce {
+  width: 38px;
+}
+.puce-semaine {
+  font-size: 10.5px;
+  white-space: nowrap;
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.1;
+  width: 38px;
+  min-width: 0;
+  height: 36px;
+  padding: 3px 0 2px;
+  justify-content: center;
+  border-radius: 7px;
+}
+.puce-semaine b {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.pastille-total {
+  background: #e4e4df;
+  color: #1c1f24;
+}
+.ligne-semaine.affichee .pastille-total {
+  background: #3a3e45;
+  color: #fff;
+}
+@media (max-width: 374px) {
+  .ligne-semaine-titre strong,
+  .puce-semaine b {
+    font-size: 13px;
+  }
+}
+.ligne-semaine-titre strong {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.bouton-oeil {
+  width: 28px;
+  height: 30px;
+}
+@media (max-width: 374px) {
+  .resume-semaine {
+    gap: 1px;
+  }
+  .puce-semaine b {
+    letter-spacing: -0.05em;
+  }
+  .ligne-semaine .rendue-titre {
+    margin-left: 0;
+  }
+}
+
+/* Choisir une semaine : 4 pastilles centrées collées à 1 px, total d'heures sur une ligne à côté de l'œil (20/11/2026) */
+.ligne-semaine {
+  gap: 4px;
+}
+.resume-semaine {
+  flex-wrap: nowrap;
+  grid-template-columns: repeat(4, 29px);
+  gap: 1px;
+  justify-content: center;
+}
+.place-puce,
+.puce-semaine {
+  width: 29px;
+}
+.place-total {
+  display: flex;
+}
+.puce-total {
+  width: 62px;
+  height: 30px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.bouton-oeil {
+  margin-left: 0;
+}
+@media (max-width: 374px) {
+  .resume-semaine {
+    grid-template-columns: repeat(4, 26px);
+  }
+  .place-puce,
+  .puce-semaine {
+    width: 26px;
+  }
+  .puce-total {
+    width: 56px;
+    font-size: 13px;
+  }
+}
+.ligne-semaine {
+  flex-shrink: 0;
+  min-height: 52px;
+  box-shadow: 0 1px 2px rgba(28, 31, 36, 0.06);
+  text-align: left;
+  cursor: pointer;
+  padding: 6px 6px 6px 9px;
+  grid-template-columns: 98px 1fr 62px 28px;
+}
+@media (max-width: 374px) {
+  .ligne-semaine {
+    gap: 3px;
+    grid-template-columns: 90px 1fr 56px 28px;
+  }
+}
+
+/* =====================================================================
+   Étape 4 — Paramètres complets (20/11/2026)
+   ===================================================================== */
+.segments-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.carte-reglages .reglage + .reglage {
+  border-top: 1px solid #ecece8;
+  padding-top: 12px;
+}
+.liste-horaires {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--contour-case);
+  border-radius: var(--rayon);
+  overflow: hidden;
+}
+.ligne-horaire {
+  display: flex;
+  align-items: stretch;
+}
+.ligne-horaire + .ligne-horaire {
+  border-top: 1px solid #ecece8;
+}
+.ligne-horaire-bouton {
+  flex: 1;
+  min-height: 42px;
+  border: 0;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+}
+.ligne-horaire-bouton strong {
+  font-size: 14px;
+}
+.ligne-horaire-bouton span {
+  font-size: 13.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.ligne-horaire-bouton span.repos {
+  color: var(--gris);
+  font-weight: 500;
+}
+.ligne-horaire-effacer {
+  width: 42px;
+  border: 0;
+  border-left: 1px solid #ecece8;
+  background: #fff;
+  color: var(--gris-fonce);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.compteur-base {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+.compteur-base button {
+  width: 46px;
+  height: 46px;
+  border-radius: 23px;
+  border: 1.5px solid var(--contour-case);
+  background: var(--fond-page);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--texte);
+}
+.compteur-base b {
+  min-width: 80px;
+  text-align: center;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+.plage-nuit {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1.5px solid var(--contour-case);
+  border-radius: var(--rayon);
+  background: #fff;
+  padding: 8px 18px;
+  font: inherit;
+  color: inherit;
+}
+.plage-nuit b {
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.plage-nuit span {
+  color: var(--gris);
+}
+.carte-reglages .lien-ajout {
+  align-self: center;
+}
+.champ-texte {
+  height: 46px;
+  border: 1.5px solid var(--contour-case);
+  border-radius: var(--rayon);
+  padding: 0 12px;
+  font: inherit;
+  font-size: 16px;
+  background: #fff;
+  color: var(--texte);
+}
+.champ-texte:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.ligne-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.apercu-logo {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border: 1px solid var(--contour-case);
+  border-radius: 10px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: var(--gris);
+  overflow: hidden;
+}
+.apercu-logo img {
+  max-width: 100%;
+  max-height: 100%;
+}
+.ligne-logo .bouton-secondaire,
+.ligne-logo .bouton-gris {
+  flex: 1;
+  height: 44px;
+  width: auto;
+  margin: 0;
+}
+.bouton-fichier {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.bouton-fichier input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.creneaux-habituels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.creneaux-habituels em {
+  font-style: normal;
+  white-space: nowrap;
+  background: var(--fond-page);
+  border: 1px solid var(--contour-case);
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.creneaux-habituels i {
+  font-style: normal;
+  color: var(--gris);
+  font-weight: 500;
+}
+.ligne-horaire-bouton strong {
+  flex-shrink: 0;
+  width: 78px;
+}
+
+/* =====================================================================
+   Étape 4 — Mon compte complet (20/11/2026)
+   ===================================================================== */
+.liste-compte {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--contour-case);
+  border-radius: var(--rayon);
+  overflow: hidden;
+  background: #fff;
+}
+.liste-compte button {
+  height: 46px;
+  border: 0;
+  background: #fff;
+  text-align: left;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--texte);
+}
+.liste-compte button + button {
+  border-top: 1px solid #ecece8;
+}
+.badge-a-verifier,
+.badge-verifiee {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.badge-a-verifier {
+  background: #fdebdc;
+  color: var(--accent);
+}
+.badge-verifiee {
+  background: #e6f4ea;
+  color: var(--vert);
+}
+.badge-a-verifier.petit {
+  font-size: 11px;
+  padding: 2px 7px;
+  margin-left: 8px;
+  vertical-align: 1px;
+}
+.feuille-periodes {
+  max-height: 88dvh;
+}
+.liste-periodes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  min-height: 0;
+}
+.carte-periode {
+  background: #fff;
+  border: 1.5px solid var(--contour-case);
+  border-radius: var(--rayon-grand);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.carte-periode.a-verifier {
+  border-color: var(--accent-vif);
+}
+.carte-periode-haut {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.carte-periode-haut div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.carte-periode-haut strong {
+  font-size: 16px;
+}
+.carte-periode-haut span {
+  font-size: 13px;
+  color: var(--gris-fonce);
+}
+.apercu-periode {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+.apercu-periode span {
+  background: var(--fond-page);
+  border-radius: 8px;
+  padding: 5px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+.apercu-periode small {
+  font-size: 11px;
+  color: var(--gris-fonce);
+}
+.apercu-periode b {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.case-verifiee {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.case-verifiee input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--vert);
+  margin: 0;
+}
+.carte-periode .deux-boutons .bouton-secondaire {
+  height: 42px;
+  font-size: 14px;
+}
+.feuille-compte {
+  background: var(--fond-page);
+}
+.feuille-compte .choix-affichage button,
+.feuille-compte .bouton-secondaire {
+  background: #fff;
+  border-color: var(--contour-case);
+}
+
+/* Paramètres : rubriques repliables (20/11/2026) */
+.rubrique {
+  gap: 0;
+  padding: 0;
+}
+.rubrique-tete {
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px;
+  text-align: left;
+  font: inherit;
+  color: var(--gris-fonce);
+  min-height: 56px;
+}
+.rubrique-tete > span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.rubrique-tete h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--texte);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.rubrique-tete small {
+  font-size: 13px;
+  color: var(--gris-fonce);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rubrique-tete svg {
+  flex-shrink: 0;
+  transition: transform 0.15s;
+}
+.rubrique.ouverte .rubrique-tete svg {
+  transform: rotate(180deg);
+}
+.rubrique.ouverte {
+  padding-bottom: 14px;
+  gap: 12px;
+}
+.rubrique.ouverte > .reglage,
+.rubrique.ouverte > label.reglage {
+  margin: 0 14px;
+}
+.rubrique.ouverte .rubrique-tete {
+  padding-bottom: 0;
+  min-height: 0;
+}
+.reglage-ligne {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+.reglage-ligne > span {
+  font-size: 15px;
+  font-weight: 600;
+}
+.reglage-ligne .plage-nuit {
+  align-self: auto;
+  padding: 6px 16px;
+}
+.compteur-base.petit {
+  gap: 10px;
+}
+.compteur-base.petit button {
+  width: 38px;
+  height: 38px;
+  font-size: 20px;
+}
+.compteur-base.petit b {
+  min-width: 56px;
+  font-size: 18px;
+}
+
+/* Rappels dans l'appli : bandeau au-dessus de la barre « Total semaine » (20/11/2026) */
+.rappels-bandeau {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(76px + env(safe-area-inset-bottom));
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  pointer-events: none;
+  max-width: 560px;
+  margin: 0 auto;
+}
+.rappel {
+  pointer-events: auto;
+  display: flex;
+  align-items: stretch;
+  background: #fff4ec;
+  border: 1.5px solid var(--accent-vif);
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(28, 31, 36, 0.18);
+  overflow: hidden;
+  animation: rappel-arrive 0.25s ease-out;
+}
+.rappel-texte {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font: inherit;
+  color: var(--texte);
+}
+.rappel-texte b {
+  font-size: 14px;
+  color: var(--accent);
+}
+.rappel-texte span {
+  font-size: 13px;
+  color: var(--texte-doux);
+}
+.rappel-fermer {
+  width: 42px;
+  border: 0;
+  background: transparent;
+  color: var(--gris-fonce);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@keyframes rappel-arrive {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+}
+
+/* Tuto d'installation (écran 8, 20/11/2026) */
+.feuille-tuto {
+  background: var(--fond-page);
+}
+.feuille-tuto .segments {
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--contour-case);
+}
+.tuto-haut {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+.tuto-haut strong {
+  font-size: 19px;
+}
+.tuto-haut span {
+  font-size: 14px;
+  color: var(--gris-fonce);
+}
+.tuto-etapes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tuto-etapes li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid var(--contour-case);
+  border-radius: var(--rayon);
+  padding: 10px 12px;
+  font-size: 15px;
+}
+.tuto-etapes b {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  vertical-align: middle;
+}
+.tuto-numero {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.feuille-tuto .aide.centre {
+  margin: -6px 0 0;
+  text-align: center;
+}
+.bouton-tuto {
+  border: 0;
+  font: inherit;
+  font-size: 15px;
+  color: var(--accent);
+}
+.feuille-tuto .lien-discret {
+  align-self: center;
+}
+
+/* Tuto des boutons, pas à pas (version A, 20/11/2026) */
+.visite {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+}
+.visite-trou {
+  position: fixed;
+  border-radius: 14px;
+  transition: left 0.3s ease, top 0.3s ease, width 0.3s ease, height 0.3s ease;
+}
+.visite-bulle {
+  position: fixed;
+  left: max(14px, env(safe-area-inset-left, 0px));
+  right: max(14px, env(safe-area-inset-right, 0px));
+  max-width: 420px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: rappel-arrive 0.2s ease-out;
+}
+.visite-bulle strong {
+  font-size: 16px;
+}
+.visite-bulle > span {
+  font-size: 14.5px;
+  color: var(--texte-doux);
+  line-height: 1.4;
+}
+.visite-bas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+.visite-pas {
+  font-size: 13px;
+  color: var(--gris-fonce);
+}
+.visite-bas button {
+  border: 0;
+  border-radius: 12px;
+  padding: 9px 16px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+}
+.visite-passer {
+  background: transparent;
+  color: var(--gris-fonce);
+}
+.visite-suivant {
+  background: var(--accent);
+  color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .visite-trou {
+    transition: none;
+  }
+}
+.bouton-tuto {
+  font-weight: 600;
+  text-align: left;
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+}
+.bouton-tuto button {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+  text-align: left;
+  padding: 15px 14px;
+}
+.bouton-tuto button + button {
+  border-top: 1px solid #ecece8;
+}
+.visite-voile {
+  position: fixed;
+  inset: 0;
+}
+.visite-trou {
+  outline: 2.5px solid var(--accent-vif);
+  outline-offset: 0;
+  pointer-events: none;
+  box-shadow: none;
+}
+
+/* =====================================================================
+   Effets visuels (choix du 20/11/2026) : 1, 2, 5, 8, 10, 11, 12, 18, 19, 20, 21, 23
+   ===================================================================== */
+
+/* 1 — Appui élastique : tout bouton s'enfonce un peu et rebondit */
+button,
+[role='button'],
+[role='checkbox'],
+label.tuile-extra {
+  transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+button:not(:disabled):active,
+[role='button']:active,
+[role='checkbox']:active,
+label.tuile-extra:active {
+  transform: scale(0.95);
+  transition-duration: 0.08s;
+}
+.jour:active,
+.ligne-export:active,
+.ligne-semaine:active,
+.carte-periode button:active {
+  transform: scale(0.98);
+}
+
+/* 2 — Jours en cascade à l'arrivée d'une semaine */
+.semaine-v .liste-jours > .jour {
+  animation: cascade 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.semaine-v .liste-jours > .jour:nth-child(2) { animation-delay: 0.04s; }
+.semaine-v .liste-jours > .jour:nth-child(3) { animation-delay: 0.08s; }
+.semaine-v .liste-jours > .jour:nth-child(4) { animation-delay: 0.12s; }
+.semaine-v .liste-jours > .jour:nth-child(5) { animation-delay: 0.16s; }
+.semaine-v .liste-jours > .jour:nth-child(6) { animation-delay: 0.2s; }
+.semaine-v .liste-jours > .jour:nth-child(7) { animation-delay: 0.24s; }
+@keyframes cascade {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* 5 — Fenêtres centrées à ressort */
+.voile-centre > .feuille {
+  max-height: 100%;
+  animation: ressort 0.42s cubic-bezier(0.3, 1.45, 0.5, 1);
+}
+@keyframes ressort {
+  from {
+    transform: scale(0.82);
+    opacity: 0;
+  }
+}
+
+/* 8 — Chargement scintillant : cartes grises qui brillent tant que les jours ne sont pas lus */
+.liste-jours.chargement > .jour {
+  animation: none;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  background: linear-gradient(90deg, #dcdcd6 0%, #f4f4f0 50%, #dcdcd6 100%) !important;
+  background-size: 200% 100% !important;
+  animation: scintille 1.2s linear infinite;
+}
+.liste-jours.chargement > .jour > * {
+  visibility: hidden;
+}
+@keyframes scintille {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* 10 — Semaine qui pivote, comme une page qu'on tourne */
+.ecran-semaine {
+  perspective: 1200px;
+}
+.glisse-suivante {
+  animation: pivote-droite 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform-origin: left center;
+}
+.glisse-precedente {
+  animation: pivote-gauche 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform-origin: right center;
+}
+@keyframes pivote-droite {
+  from {
+    transform: translateX(30%) rotateY(-28deg);
+    opacity: 0;
+  }
+}
+@keyframes pivote-gauche {
+  from {
+    transform: translateX(-30%) rotateY(28deg);
+    opacity: 0;
+  }
+}
+/* les cartes ne refont pas leur cascade par-dessus le pivot */
+.glisse-suivante .semaine-v .liste-jours > .jour,
+.glisse-precedente .semaine-v .liste-jours > .jour {
+  animation: none;
+}
+
+/* 12 — Icônes animées (roue qui tourne, bonhomme qui sautille) */
+.bouton-carre.icone-anime[aria-label='Paramètres'] svg {
+  animation: roue 0.6s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+.bouton-carre.icone-anime[aria-label='Mon compte'] svg {
+  animation: sautille 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@keyframes roue {
+  to {
+    transform: rotate(120deg);
+  }
+}
+@keyframes sautille {
+  40% {
+    transform: translateY(-4px) scale(1.12);
+  }
+}
+
+/* 18 — Démarrage animé : l'aiguille tourne, la flèche grimpe, puis l'écran s'efface */
+.demarrage-anime {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: var(--fonce);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: demarrage-sort 0.35s ease-in 0.95s forwards;
+}
+.demarrage-anime svg {
+  animation: logo-arrive 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.demarrage-anime .icone-aiguilles {
+  transform-origin: 50px 53px;
+  animation: aiguilles 0.9s cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+.demarrage-anime .icone-cadran {
+  stroke-dasharray: 150;
+  animation: cadran 0.7s ease-out both;
+}
+.demarrage-anime .icone-fleche {
+  animation: fleche-grimpe 0.45s 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+@keyframes logo-arrive {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+@keyframes aiguilles {
+  from {
+    transform: rotate(-270deg);
+  }
+}
+@keyframes cadran {
+  from {
+    stroke-dashoffset: 150;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes fleche-grimpe {
+  from {
+    opacity: 0;
+    transform: translate(-8px, 8px);
+  }
+}
+@keyframes demarrage-sort {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* 20 — Chiffres qui basculent (total de la semaine) */
+.bascule {
+  display: inline-flex;
+}
+.bascule-car {
+  display: inline-block;
+  animation: bascule 0.45s cubic-bezier(0.3, 1.3, 0.5, 1);
+  transform-origin: 50% 60%;
+}
+@keyframes bascule {
+  from {
+    transform: perspective(200px) rotateX(90deg);
+    opacity: 0;
+  }
+}
+
+/* 21 — Pastilles qui éclosent une par une */
+.bandeau-pastilles .segment,
+.resume-semaine .puce-semaine {
+  animation: eclot 0.4s cubic-bezier(0.3, 1.7, 0.5, 1) both;
+}
+.bandeau-pastilles .segment:nth-child(2),
+.resume-semaine .place-puce:nth-child(2) .puce-semaine { animation-delay: 0.08s; }
+.bandeau-pastilles .segment:nth-child(3),
+.resume-semaine .place-puce:nth-child(3) .puce-semaine { animation-delay: 0.16s; }
+.bandeau-pastilles .segment:nth-child(4),
+.resume-semaine .place-puce:nth-child(4) .puce-semaine { animation-delay: 0.24s; }
+@keyframes eclot {
+  from {
+    transform: scale(0);
+  }
+}
+
+/* 23 — Ombres colorées : les jours remplis flottent sur une ombre orangée (verte si la semaine est rendue), sans contour */
+.semaine-v .liste-jours > .jour:not(.jour-vide) {
+  border-color: transparent;
+  box-shadow: 0 6px 16px rgba(194, 65, 12, 0.14), 0 1px 3px rgba(28, 31, 36, 0.08);
+}
+.semaine-v .liste-jours.semaine-rendue > .jour:not(.jour-vide) {
+  box-shadow: 0 6px 16px rgba(30, 107, 52, 0.16), 0 1px 3px rgba(28, 31, 36, 0.08);
+}
+
+/* Réglage « réduire les animations » du téléphone : tout est coupé */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+.semaine-v .liste-jours.chargement > .jour.aujourdhui {
+  border-color: transparent !important;
+  animation: scintille 1.2s linear infinite;
+}
+
+/* Pastille D/F sur une carte fériée (fond bleu) : bleu plus soutenu pour rester visible */
+.jour-ferie .segment-couleur.pastille-dim,
+.colonne-jour.jour-ferie .segment-couleur.pastille-dim {
+  background: #b9c9ee;
+  color: var(--ferie-fonce);
+}
+.segment-couleur .tuile-lettre {
+  letter-spacing: -0.02em;
+}
+
+/* Assistant de démarrage (20/11/2026) */
+.feuille-assistant {
+  background: var(--fond-page);
+  gap: 14px;
+}
+.feuille-assistant .choix-affichage button {
+  background: #fff;
+  border-color: var(--contour-case);
+}
+.feuille-assistant .choix-affichage button.principal {
+  border-color: var(--accent);
+  background: #fff4ec;
+}
+.assistant-haut {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.assistant-bonjour {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.assistant-points {
+  display: flex;
+  gap: 6px;
+}
+.assistant-points i {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--contour-case);
+  transition: width 0.25s, background 0.25s;
+}
+.assistant-points i.fait {
+  background: var(--accent-vif);
+}
+.assistant-points i.actif {
+  width: 22px;
+  background: var(--accent);
+}
+.assistant-corps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: assistant-glisse 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.assistant-corps > strong {
+  font-size: 21px;
+}
+.assistant-corps .aide {
+  margin: 0;
+  font-size: 14.5px;
+}
+.assistant-corps .liste-horaires {
+  max-height: 46dvh;
+  overflow-y: auto;
+}
+.bulles-centre {
+  justify-content: center;
+}
+.assistant-fin {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0;
+}
+@keyframes assistant-glisse {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+/* Menu rapide : la carte se retourne et montre une rangée d'actions (version C, 20/11/2026) */
+.semaine-v .liste-jours > .jour {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.semaine-v .liste-jours > .jour.jour-actions {
+  background: var(--fonce);
+  border: 0 !important;
+  padding: 0 4px;
+  gap: 0;
+  justify-content: space-between;
+  box-shadow: 0 0 0 2.5px var(--accent-vif), 0 10px 24px rgba(0, 0, 0, 0.25) !important;
+  animation: retourne 0.35s ease-out !important;
+}
+@keyframes retourne {
+  from {
+    transform: perspective(500px) rotateX(90deg);
+  }
+}
+.action-rapide {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  border-radius: 10px;
+}
+.action-rapide.princ {
+  color: var(--accent-vif);
+}
+.action-rapide.rouge {
+  color: #ff8a80;
+}
+.action-fermer {
+  width: 30px;
+  align-self: stretch;
+  border: 0;
+  background: transparent;
+  color: var(--gris);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* Aperçu de développement (captures) : carte retournée sans animation */
+.apercu .semaine-v .liste-jours > .jour.jour-actions {
+  animation: none !important;
+}
+.action-rapide .point {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Saisie du jeudi 12</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+a{color:#C2410C}a:hover{color:#9A3412}
+</style>
+</helmet>
+<div style="width: 390px; height: 920px; box-sizing: border-box; background: #5E6168; display: flex; flex-direction: column; justify-content: flex-end; font-family: Inter, system-ui, sans-serif; color: #1C1F24">
+
+<div style="background: #FFFFFF; border-radius: 22px 22px 0 0; padding: 10px 16px 20px; display: flex; flex-direction: column; gap: 16px">
+<div style="width: 40px; height: 5px; border-radius: 3px; background: #C9CCD1; align-self: center"></div>
+
+<div style="display: flex; justify-content: space-between; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 20px; font-weight: 700">Jeudi 12 novembre</span>
+<span style="font-size: 13px; color: #5B616B">Pré-rempli avec tes horaires habituels</span>
+</div>
+<button aria-label="Fermer" style="width: 44px; height: 44px; border: 0; border-radius: 22px; background: #F4F4F1; color: #1C1F24; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: #F4F4F1; border-radius: 12px; padding: 4px">
+<button style="height: 40px; border: 0; border-radius: 9px; background: #1C1F24; color: #FFFFFF; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600">Travaillé</button>
+<button style="height: 40px; border: 0; border-radius: 9px; background: transparent; color: #3D424A; font-family: Inter, sans-serif; font-size: 14px; font-weight: 500">Congé payé</button>
+<button style="height: 40px; border: 0; border-radius: 9px; background: transparent; color: #3D424A; font-family: Inter, sans-serif; font-size: 14px; font-weight: 500">Maladie</button>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 600; color: #5B616B">HORAIRES</span>
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="width: 70px; font-size: 13px; color: #5B616B">Créneau 1</span>
+<button style="flex: 1; height: 48px; border: 1.5px solid #DADCE0; border-radius: 10px; background: #FFFFFF; font-family: Inter, sans-serif; font-size: 18px; font-weight: 600; color: #1C1F24">08:30</button>
+<span aria-hidden="true" style="color: #5B616B">→</span>
+<button style="flex: 1; height: 48px; border: 1.5px solid #DADCE0; border-radius: 10px; background: #FFFFFF; font-family: Inter, sans-serif; font-size: 18px; font-weight: 600; color: #1C1F24">12:30</button>
+</div>
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="width: 70px; font-size: 13px; color: #5B616B">Créneau 2</span>
+<button style="flex: 1; height: 48px; border: 1.5px solid #DADCE0; border-radius: 10px; background: #FFFFFF; font-family: Inter, sans-serif; font-size: 18px; font-weight: 600; color: #1C1F24">13:15</button>
+<span aria-hidden="true" style="color: #5B616B">→</span>
+<a href="Roulettes.dc.html" style="flex: 1; height: 48px; box-sizing: border-box; border: 2px solid #C2410C; border-radius: 10px; background: #FFF4ED; font-size: 18px; font-weight: 700; color: #C2410C; text-decoration: none; display: flex; align-items: center; justify-content: center">19:00</a>
+</div>
+<button style="height: 44px; border: 0; background: transparent; color: #C2410C; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; text-align: left; padding: 0">+ Ajouter un 3e créneau</button>
+<div style="display: flex; justify-content: space-between; background: #F4F4F1; border-radius: 10px; padding: 10px 12px">
+<span style="font-size: 14px; color: #3D424A">Total du jour</span>
+<span style="font-size: 15px; font-weight: 700">9h45</span>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 600; color: #5B616B">PANIERS ET PRIMES</span>
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-size: 16px">Repas (panier)</span>
+<div style="display: flex; align-items: center; gap: 4px">
+<button aria-label="Moins un repas" style="width: 44px; height: 44px; border: 0; border-radius: 10px; background: #F4F4F1; font-size: 22px; color: #1C1F24">−</button>
+<span style="width: 32px; text-align: center; font-size: 18px; font-weight: 700">1</span>
+<button aria-label="Plus un repas" style="width: 44px; height: 44px; border: 0; border-radius: 10px; background: #F4F4F1; font-size: 22px; color: #1C1F24">+</button>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-size: 16px">Prime de déplacement</span>
+<div style="display: flex; align-items: center; gap: 4px">
+<button aria-label="Moins une prime" style="width: 44px; height: 44px; border: 0; border-radius: 10px; background: #F4F4F1; font-size: 22px; color: #1C1F24">−</button>
+<span style="width: 32px; text-align: center; font-size: 18px; font-weight: 700">1</span>
+<button aria-label="Plus une prime" style="width: 44px; height: 44px; border: 0; border-radius: 10px; background: #F4F4F1; font-size: 22px; color: #1C1F24">+</button>
+</div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<label for="com" style="font-size: 13px; font-weight: 600; color: #5B616B">NOTE DU JOUR</label>
+<span style="font-size: 12px; color: #5B616B">19 / 30</span>
+</div>
+<input id="com" type="text" maxlength="30" value="Livraison en retard" placeholder="Facultatif · 1 ligne, 30 caractères max" style="height: 46px; box-sizing: border-box; border: 1.5px solid #DADCE0; border-radius: 10px; padding: 0 12px; font-family: Inter, sans-serif; font-size: 15px">
+<span style="font-size: 12px; color: #5B616B">Affichée sur la semaine et sur la feuille imprimée</span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<a href="Main.dc.html" style="height: 52px; border-radius: 14px; background: #F4F4F1; color: #1C1F24; font-size: 16px; font-weight: 600; text-decoration: none; display: flex; align-items: center; justify-content: center">Annuler</a>
+<a href="Main.dc.html" style="height: 52px; border-radius: 14px; background: #C2410C; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none; display: flex; align-items: center; justify-content: center">Valider</a>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":920}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

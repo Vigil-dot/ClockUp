@@ -1,0 +1,82 @@
+rules_version = '2';
+
+// Règles de sécurité ClockUp (formule gratuite, pas de serveur).
+// - noms/{id} : fiche de connexion. Lisible une par une sans être connecté (pour trouver le compte
+//   à partir du nom), jamais listable. Elle ne contient ni code ni réponse.
+// - societes/perso/utilisateurs/{id}/… : feuilles et réglages, accessibles uniquement par le
+//   compte Firebase inscrit dans noms/{id}.uid.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function connecte() {
+      return request.auth != null;
+    }
+
+    function fiche(id) {
+      return get(/databases/$(database)/documents/noms/$(id)).data;
+    }
+
+    function proprietaire(id) {
+      return connecte() && exists(/databases/$(database)/documents/noms/$(id))
+        && fiche(id).uid == request.auth.uid;
+    }
+
+    function modifie() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+
+    match /noms/{id} {
+      allow get: if true;
+      allow list: if false;
+
+      // Création du profil par son compte principal.
+      allow create: if connecte()
+        && id.matches('^[a-z0-9]+(-[a-z0-9]+)*$') && id.size() >= 5 && id.size() <= 60
+        && request.resource.data.keys().hasOnly(
+             ['nom', 'prenom', 'nomFamille', 'uid', 'email', 'secoursUid', 'secoursEmail', 'question', 'creeLe'])
+        && request.resource.data.keys().hasAll(
+             ['nom', 'uid', 'email', 'secoursUid', 'secoursEmail', 'question'])
+        && request.resource.data.nom is string && request.resource.data.nom.size() <= 61
+        && request.resource.data.question is string && request.resource.data.question.size() <= 80
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == request.auth.token.email;
+
+      allow update: if connecte() && (
+        // « Code oublié », 1re étape : le compte de secours (bonne réponse) annonce le nouveau compte.
+        (request.auth.uid == resource.data.secoursUid
+          && modifie().hasOnly(['emailEnAttente'])
+          && request.resource.data.emailEnAttente is string)
+        ||
+        // « Code oublié », 2e étape : le nouveau compte annoncé prend la place de l'ancien.
+        ('emailEnAttente' in resource.data
+          && request.auth.token.email == resource.data.emailEnAttente
+          && modifie().hasOnly(['uid', 'email', 'emailEnAttente'])
+          && !('emailEnAttente' in request.resource.data)
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.email == request.auth.token.email)
+        ||
+        // Mon compte : changer la question secrète (et le compte de secours associé).
+        (request.auth.uid == resource.data.uid
+          && modifie().hasOnly(['question', 'secoursUid', 'secoursEmail']))
+      );
+
+      // Suppression du compte par son propriétaire (Mon compte > Supprimer mon compte).
+      allow delete: if connecte() && resource.data.uid == request.auth.uid;
+    }
+
+    // Valeurs par défaut du futur niveau « société » : lecture seule (écrites depuis la console).
+    match /societes/{societe}/reglages/{doc} {
+      allow read: if connecte();
+      allow write: if false;
+    }
+
+    // Données de l'utilisateur : uniquement les siennes.
+    match /societes/{societe}/utilisateurs/{id} {
+      allow read, write: if societe == 'perso' && proprietaire(id);
+
+      match /{document=**} {
+        allow read, write: if societe == 'perso' && proprietaire(id);
+      }
+    }
+  }
+}

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Bilan annuel 2026 – dernière page de l'export de l'année</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#FFFFFF}
+a{color:#9A3412}a:hover{color:#7C2D12}
+</style>
+</helmet>
+<div style="width: 1123px; height: 794px; box-sizing: border-box; padding: 20px 40px 26px; background: #FFFFFF; color: #111317; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 16px">
+
+<header style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #111317; padding-bottom: 8px">
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="width: 38px; height: 38px; border: 1.5px dashed #767676; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #5B616B">Logo</div>
+<div style="display: flex; flex-direction: column">
+<span style="font-size: 12px; color: #5B616B">[Nom de l'entreprise]</span>
+<h1 style="margin: 0; font-size: 19px; font-weight: 700">Bilan annuel 2026 — Nathaniel B.</h1>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: flex-end">
+<span style="font-size: 15px; font-weight: 700">Semaines 1 à 53 · du 29 déc. 2025 au 3 janv. 2027</span>
+<span style="font-size: 11px; color: #5B616B">Page 12 / 12 · exporté le 05/01/2027</span>
+</div>
+</header>
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700">Total de l'année</h2>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{year}}" as="p" hint-placeholder-count="7">
+<div style="border: 1.5px solid #111317; border-radius: 10px; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 5px">
+<span style="font-size: 12px; color: #3D424A; line-height: 1.25; min-height: 30px">{{p.k}}</span>
+<span style="font-size: 26px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums">{{p.v}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 700">Détail par période rendue</h2>
+<table style="width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums">
+<thead>
+<tr style="background: #1C1F24; color: #FFFFFF">
+<sc-for list="{{heads}}" as="h" hint-placeholder-count="10"><th style="padding: 5px 9px; text-align: {{h.align}}; font-weight: 600">{{h.t}}</th></sc-for>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="12">
+<tr style="background: {{r.bg}}; border-bottom: 1px solid #D5D7DB">
+<sc-for list="{{r.cells}}" as="c" hint-placeholder-count="10"><td style="padding: 4px 9px; text-align: {{c.align}}; font-weight: {{c.weight}}; color: {{c.color}}">{{c.t}}</td></sc-for>
+</tr>
+</sc-for>
+</tbody>
+</table>
+<span style="font-size: 11px; color: #5B616B">Chiffres d'exemple pour la maquette. Si le réglage est activé : nombre de jours de congés payés et de maladie ajouté sous le total de l'année.</span>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1123,"height":794}}'>
+class Component extends DCLogic {
+renderVals() {
+const fmt = (x) => { const h = Math.floor(x + 1e-9); const m = Math.round((x - h) * 60); return h + 'h' + String(m).padStart(2, '0'); };
+const P = (w, d, hs25, hs50, dim, nuit, recup, r, p, ok) => ({ w, d, v: [hs25, hs50, dim, nuit, recup], r, p, ok });
+const per = [
+  P('1 à 4', '29 déc. – 25 janv.', 6, 0, 0, 0, 4, 15, 12, true),
+  P('5 à 8', '26 janv. – 22 févr.', 8.5, 1, 0, 2, 0, 17, 14, true),
+  P('9 à 12', '23 févr. – 22 mars', 9, 0, 4, 0, 0, 18, 16, true),
+  P('13 à 16', '23 mars – 19 avr.', 7.25, 0, 3, 0, 4, 16, 13, true),
+  P('17 à 21', '20 avr. – 24 mai', 12, 2.5, 0, 3, 0, 21, 18, true),
+  P('22 à 25', '25 mai – 21 juin', 10, 1.75, 0, 0, 0, 18, 17, true),
+  P('26 à 29', '22 juin – 19 juil.', 11.5, 3, 5, 4, 0, 19, 16, true),
+  P('30 à 34', '20 juil. – 23 août', 4, 0, 0, 0, 8, 11, 9, true),
+  P('35 à 38', '24 août – 20 sept.', 9.25, 1.75, 0, 0, 0, 18, 14, true),
+  P('39 à 42', '21 sept. – 18 oct.', 7.5, 0, 0, 0, 0, 17, 15, true),
+  P('43 à 47', '19 oct. – 22 nov.', 10, 4, 4, 2, 4, 20, 16, true),
+  P('48 à 53', '23 nov. – 3 janv.', 6, 0, 0, 0, 12, 18, 15, false)
+];
+const T = [0, 0, 0, 0, 0, 0, 0];
+const cell = (t, align, strong, grey) => ({ t, align, weight: strong ? '700' : '400', color: grey ? '#A3A7AE' : '#111317' });
+const rows = per.map((x, i) => {
+  x.v.forEach((n, k) => { T[k] += n; }); T[5] += x.r; T[6] += x.p;
+  const nums = x.v.map((n) => cell(fmt(n), 'right', n > 0, n === 0)).concat([cell(String(x.r), 'right', true, false), cell(String(x.p), 'right', true, false)]);
+  return { bg: i % 2 ? '#F7F7F8' : '#FFFFFF', cells: [cell('Sem. ' + x.w, 'left', true, false), cell(x.d, 'left', false, false)].concat(nums, [cell(x.ok ? 'Vérifiée' : 'À vérifier', 'left', false, false)]) };
+});
+const tot = T.slice(0, 5).map((n) => fmt(n)).concat([String(T[5]), String(T[6])]);
+rows.push({ bg: '#EDEEF0', cells: [cell('Total 2026', 'left', true, false), cell('', 'left', false, false)].concat(tot.map((t) => cell(t, 'right', true, false)), [cell('', 'left', false, false)]) });
+const K = ['Heures sup 25 %', 'Heures sup 50 %', 'Dimanche & férié (100 %)', 'Heures de nuit', 'Récup', 'Repas (paniers)', 'Primes de déplacement'];
+const al = (t, a) => ({ t, align: a || 'right' });
+return {
+  year: K.map((k, i) => ({ k, v: tot[i] })),
+  heads: [al('Période', 'left'), al('Dates', 'left'), al('HS 25 %'), al('HS 50 %'), al('Dim/Férié'), al('Nuit'), al('Récup'), al('Repas'), al('Primes'), al('Fiche de paie', 'left')],
+  rows
+};
+}
+}
+</script>
+</body>
+</html>

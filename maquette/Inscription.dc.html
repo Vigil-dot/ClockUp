@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Créer mon profil</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+a{color:#C2410C}a:hover{color:#9A3412}
+</style>
+</helmet>
+<div style="width: 390px; height: 920px; box-sizing: border-box; background: #F4F4F1; color: #1C1F24; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif">
+
+<header style="background: #1C1F24; color: #FFFFFF; padding: 20px 16px 18px; display: flex; align-items: center; gap: 12px">
+<a href="Connexion.dc.html" aria-label="Retour" style="width: 44px; height: 44px; border-radius: 10px; background: #2E333B; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 6l-6 6 6 6"></path></svg></a>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 20px; font-weight: 700">Créer mon profil</span>
+<span style="font-size: 13px; color: #C9CCD1">Pas d'e-mail, pas de mot de passe</span>
+</div>
+</header>
+
+<div style="padding: 18px 16px; display: flex; flex-direction: column; gap: 18px">
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="n" style="font-size: 13px; font-weight: 600; color: #3D424A">Ton nom</label>
+<input id="n" type="text" placeholder="Prénom + initiale du nom" value="Nathaniel B." style="height: 50px; box-sizing: border-box; border: 1.5px solid #C9CCD1; border-radius: 12px; background: #FFFFFF; padding: 0 14px; font-family: Inter, sans-serif; font-size: 16px">
+<span style="font-size: 12px; color: #5B616B">Ajoute l'initiale du nom si un collègue porte le même prénom.</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 600; color: #3D424A">Choisis ton code à 4 chiffres</span>
+<div style="display: grid; grid-template-columns: repeat(4, 56px); gap: 10px">
+<span style="height: 60px; border-radius: 12px; background: #FFFFFF; border: 1.5px solid #C2410C; display: flex; align-items: center; justify-content: center; font-size: 28px; color: #1C1F24">•</span>
+<span style="height: 60px; border-radius: 12px; background: #FFFFFF; border: 1.5px solid #C2410C; display: flex; align-items: center; justify-content: center; font-size: 28px; color: #1C1F24">•</span>
+<span style="height: 60px; border-radius: 12px; background: #FFFFFF; border: 1.5px solid #C2410C; display: flex; align-items: center; justify-content: center; font-size: 28px; color: #1C1F24">•</span>
+<span style="height: 60px; border-radius: 12px; background: #FFFFFF; border: 1.5px solid #C2410C; display: flex; align-items: center; justify-content: center; font-size: 28px; color: #1C1F24">•</span>
+</div>
+<span style="font-size: 12px; color: #5B616B">On te le redemande une 2e fois pour confirmer.</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="q" style="font-size: 13px; font-weight: 600; color: #3D424A">Question secrète (si tu oublies ton code)</label>
+<select id="q" style="height: 50px; box-sizing: border-box; border: 1.5px solid #C9CCD1; border-radius: 12px; background: #FFFFFF; padding: 0 12px; font-family: Inter, sans-serif; font-size: 15px; color: #1C1F24">
+<option>Nom de ton premier animal ?</option>
+<option>Ville de naissance de ta mère ?</option>
+<option>Modèle de ta première voiture ?</option>
+</select>
+<label for="rep" style="font-size: 13px; font-weight: 600; color: #3D424A; margin-top: 6px">Ta réponse</label>
+<input id="rep" type="text" value="Filou" style="height: 50px; box-sizing: border-box; border: 1.5px solid #C9CCD1; border-radius: 12px; background: #FFFFFF; padding: 0 14px; font-family: Inter, sans-serif; font-size: 16px">
+</div>
+
+<div style="display: flex; gap: 10px; align-items: flex-start; background: #E9EEF7; border-radius: 12px; padding: 12px">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D3F99" stroke-width="2" stroke-linecap="round" style="flex-shrink: 0; margin-top: 1px"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+<span style="font-size: 13px; color: #1C2A4A; line-height: 1.45">Ton code et ta réponse sont chiffrés : personne ne peut les lire, même pas l'administrateur. Tes feuilles ne sont visibles que par toi.</span>
+</div>
+</div>
+
+<div style="margin-top: auto; padding: 0 16px 24px">
+<a href="Main.dc.html" style="height: 54px; border-radius: 14px; background: #C2410C; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none; display: flex; align-items: center; justify-content: center">Créer mon profil</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":920}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

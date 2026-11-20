@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Choix de l'heure</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+a{color:#C2410C}a:hover{color:#9A3412}
+</style>
+</helmet>
+<div style="width: 390px; height: 920px; box-sizing: border-box; background: #5E6168; display: flex; flex-direction: column; justify-content: flex-end; font-family: Inter, system-ui, sans-serif; color: #1C1F24">
+
+<div style="background: #FFFFFF; border-radius: 22px 22px 0 0; padding: 10px 16px 24px; display: flex; flex-direction: column; gap: 18px">
+<div style="width: 40px; height: 5px; border-radius: 3px; background: #C9CCD1; align-self: center"></div>
+
+<div style="display: flex; flex-direction: column; gap: 2px; align-items: center">
+<span style="font-size: 13px; color: #5B616B">Jeudi 12 · Créneau 2</span>
+<span style="font-size: 20px; font-weight: 700">Heure de fin</span>
+</div>
+
+<div style="position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; height: 250px; padding: 0 40px">
+<div aria-hidden="true" style="position: absolute; left: 16px; right: 16px; top: 100px; height: 50px; border-radius: 12px; background: #F4F4F1"></div>
+
+<div style="position: relative; display: flex; flex-direction: column; align-items: center">
+<sc-for list="{{hours}}" as="h" hint-placeholder-count="5">
+<span style="height: 50px; display: flex; align-items: center; font-size: {{h.size}}; font-weight: {{h.weight}}; color: {{h.color}}">{{h.v}}</span>
+</sc-for>
+<span style="position: absolute; right: 2px; top: 114px; font-size: 14px; color: #5B616B">h</span>
+</div>
+
+<div style="position: relative; display: flex; flex-direction: column; align-items: center">
+<sc-for list="{{mins}}" as="m" hint-placeholder-count="5">
+<span style="height: 50px; display: flex; align-items: center; font-size: {{m.size}}; font-weight: {{m.weight}}; color: {{m.color}}">{{m.v}}</span>
+</sc-for>
+<span style="position: absolute; right: 2px; top: 114px; font-size: 14px; color: #5B616B">min</span>
+</div>
+</div>
+
+<p style="margin: 0; text-align: center; font-size: 13px; color: #5B616B">Fais défiler · minutes par pas de 5</p>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<a href="Saisie.dc.html" style="height: 52px; border-radius: 14px; background: #F4F4F1; color: #1C1F24; font-size: 16px; font-weight: 600; text-decoration: none; display: flex; align-items: center; justify-content: center">Annuler</a>
+<a href="Saisie.dc.html" style="height: 52px; border-radius: 14px; background: #C2410C; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none; display: flex; align-items: center; justify-content: center">Valider 19:00</a>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":920}}'>
+class Component extends DCLogic {
+renderVals() {
+const style = (d) => d === 0
+  ? { size: '30px', weight: '700', color: '#1C1F24' }
+  : d === 1 ? { size: '22px', weight: '500', color: '#5B616B' }
+  : { size: '18px', weight: '400', color: '#9A9EA5' };
+const hours = ['17', '18', '19', '20', '21'].map((v, i) => ({ v, ...style(Math.abs(i - 2)) }));
+const mins = ['50', '55', '00', '05', '10'].map((v, i) => ({ v, ...style(Math.abs(i - 2)) }));
+return { hours, mins };
+}
+}
+</script>
+</body>
+</html>

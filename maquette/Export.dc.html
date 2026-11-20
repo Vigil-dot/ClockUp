@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Exporter / Imprimer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+a{color:#C2410C}a:hover{color:#9A3412}
+</style>
+</helmet>
+<div style="width: 390px; height: 920px; box-sizing: border-box; background: #F4F4F1; color: #1C1F24; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif">
+
+<header style="background: #1C1F24; color: #FFFFFF; padding: 20px 16px 18px; display: flex; align-items: center; gap: 12px">
+<a href="Main.dc.html" aria-label="Retour" style="width: 44px; height: 44px; border-radius: 10px; background: #2E333B; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 6l-6 6 6 6"></path></svg></a>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 20px; font-weight: 700">Exporter / Imprimer</span>
+<span style="font-size: 13px; color: #C9CCD1">Coche les semaines à rendre</span>
+</div>
+</header>
+
+<div style="padding: 14px 16px 0; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{weeks}}" as="w" hint-placeholder-count="5">
+<button onClick="{{w.toggle}}" style="border: 0; border-radius: 12px; background: #FFFFFF; padding: 12px 14px; min-height: 60px; display: flex; align-items: center; gap: 12px; font-family: Inter, sans-serif; color: #1C1F24; text-align: left; opacity: {{w.opacity}}">
+<span aria-hidden="true" style="width: 26px; height: 26px; box-sizing: border-box; border-radius: 7px; border: 2px solid {{w.boxBorder}}; background: {{w.boxBg}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">{{w.tick}}</span>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 16px; font-weight: 600">Semaine {{w.n}}</span>
+<span style="font-size: 13px; color: #5B616B">{{w.dates}}</span>
+</div>
+<sc-if value="{{w.rendue}}" hint-placeholder-val="{{ false }}">
+<span style="display: flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 20px; background: #E6F4EA; color: #1E6B34; font-size: 12px; font-weight: 600"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"></path></svg>Rendue</span>
+</sc-if>
+<span style="font-size: 13px; color: #5B616B">{{w.hs}}</span>
+</button>
+</sc-for>
+</div>
+
+<section style="margin: 14px 16px 0; background: #FFFFFF; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 15px; font-weight: 700">Total des {{count}} semaines cochées</span>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #5B616B">HS 25 %</span><span style="font-size: 15px; font-weight: 700">5h00</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #5B616B">HS 50 %</span><span style="font-size: 15px; font-weight: 700">0h45</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #5B616B">Dim/Férié</span><span style="font-size: 15px; font-weight: 600">0h00</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #5B616B">Nuit</span><span style="font-size: 15px; font-weight: 600">0h00</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #5B616B">Récup</span><span style="font-size: 15px; font-weight: 600">0h00</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #5B616B">Repas</span><span style="font-size: 15px; font-weight: 600">14</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #5B616B">Primes dép.</span><span style="font-size: 15px; font-weight: 600">9</span></div>
+</div>
+<span style="font-size: 12px; color: #5B616B">Chiffres d'exemple pour la maquette</span>
+</section>
+
+<div style="margin: 12px 16px 0; background: #FFFFFF; border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; gap: 12px">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; font-weight: 600">Ajouter la page récapitulatif</span>
+<span style="font-size: 12px; color: #5B616B">Page 2 : totaux et détail par semaine, pour vérifier ta fiche de paie</span>
+</div>
+<button onClick="{{toggleRecap}}" aria-label="Ajouter la page récapitulatif" style="width: 52px; height: 32px; border: 0; border-radius: 16px; background: {{recapBg}}; position: relative; flex-shrink: 0"><span style="position: absolute; top: 3px; left: {{recapKnob}}; width: 26px; height: 26px; border-radius: 13px; background: #FFFFFF"></span></button>
+</div>
+
+<div style="padding: 16px; margin-top: auto; display: flex; flex-direction: column; gap: 10px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<button style="height: 52px; border: 1.5px solid #C2410C; border-radius: 14px; background: #FFFFFF; color: #C2410C; font-family: Inter, sans-serif; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9V3h12v6"></path><rect x="3" y="9" width="18" height="8" rx="2"></rect><path d="M7 14h10v7H7z"></path></svg>Imprimer</button>
+<button style="height: 52px; border: 0; border-radius: 14px; background: #C2410C; color: #FFFFFF; font-family: Inter, sans-serif; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 8l5-5 5 5"></path><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"></path></svg>Envoyer</button>
+</div>
+<p style="margin: 0; text-align: center; font-size: 13px; color: #5B616B">Envoyer : Mail, Gmail, WhatsApp… le PDF est déjà joint</p>
+<p style="margin: 0; text-align: center; font-size: 13px; color: #5B616B">Après l'impression : « Marquer ces semaines comme rendues ? »</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":920}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { sel: { 44: true, 45: true, 46: true, 47: true } }; }
+renderVals() {
+const base = [
+  { n: 43, dates: '19 – 25 oct.', rendue: true, hs: '+2h00' },
+  { n: 44, dates: '26 oct. – 1er nov.', rendue: false, hs: '+1h30' },
+  { n: 45, dates: '2 – 8 nov.', rendue: false, hs: '+2h15' },
+  { n: 46, dates: '9 – 15 nov.', rendue: false, hs: '+1h00' },
+  { n: 47, dates: '16 – 22 nov.', rendue: false, hs: '+1h00' }
+];
+const sel = this.state.sel;
+const weeks = base.map((w) => {
+  const on = !!sel[w.n];
+  return { ...w, tick: on ? '✓' : '', boxBg: on ? '#C2410C' : '#FFFFFF', boxBorder: on ? '#C2410C' : '#9A9EA5', opacity: w.rendue && !on ? '0.75' : '1',
+    toggle: () => this.setState({ sel: { ...sel, [w.n]: !on } }) };
+});
+const recap = this.state.recap !== false;
+return { weeks, count: weeks.filter((w) => sel[w.n]).length,
+  recapBg: recap ? '#C2410C' : '#C9CCD1', recapKnob: recap ? '23px' : '3px',
+  toggleRecap: () => this.setState({ recap: !recap }) };
+}
+}
+</script>
+</body>
+</html>
