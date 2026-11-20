@@ -69,7 +69,7 @@ function Interrupteur({ titre, aide, actif, onChange }) {
 
 
 /** Écran 11 : Paramètres. */
-export function Parametres({ reglages, enregistrer, onRetour, onAvis, ouverteDepart = null }) {
+export function Parametres({ reglages, enregistrer, onRetour, onAvis, ouverteDepart = null, debutRappels = '' }) {
   const [essai, setEssai] = useState(null); // mode d'heure en cours d'essai
   const [nuitEditee, setNuitEditee] = useState(false);
   const [heureRappel, setHeureRappel] = useState(false);
@@ -279,7 +279,9 @@ export function Parametres({ reglages, enregistrer, onRetour, onAvis, ouverteDep
                 className="bouton-principal"
                 disabled={!rappelSaisie.actif && !rappelFeuille.actif}
                 onClick={() => {
-                  const ics = fichierAgenda({ reglages, aujourdhui: cleAujourdhui() });
+                  // Les rappels de l'agenda commencent eux aussi une semaine après la création du profil.
+                  const a = cleAujourdhui();
+                  const ics = fichierAgenda({ reglages, aujourdhui: debutRappels > a ? debutRappels : a });
                   telechargerFichier(new Blob([ics], { type: 'text/calendar' }), 'ClockUp_rappels.ics');
                 }}
               >

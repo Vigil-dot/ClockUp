@@ -5,13 +5,13 @@ const jourAvec = (creneaux) => ({ type: 'travail', creneaux: creneaux.map((c) =>
 import { calculerSemaine, couperAMinuit, creneauxHabituels, remplissageSemaineNormale } from '../calcul/semaine.js';
 import { ChoixCreneau } from '../composants/ChoixCreneau.jsx';
 import { reglerFormatDurees } from '../calcul/temps.js';
-import { enregistrerJour, enregistrerReglages, lireJour, useJours, useReglages } from '../donnees/jours.js';
+import { enregistrerJour, enregistrerReglages, lireJour, useDateProfil, useJours, useReglages } from '../donnees/jours.js';
 import { annulerRendue, cleSemaine, marquerRendue, marquerSemainesAvant, marquerVerifiee, useRendues, useVerifications } from '../donnees/periodes.js';
 import { Parametres } from './Parametres.jsx';
 import { Export } from './Export.jsx';
 import { MonCompte } from './MonCompte.jsx';
 
-const FIRESTORE = { useJours, useReglages, enregistrerJour, enregistrerReglages, lireJour, useRendues, marquerRendue, annulerRendue, useVerifications, marquerVerifiee, marquerSemainesAvant };
+const FIRESTORE = { useJours, useReglages, useDateProfil, enregistrerJour, enregistrerReglages, lireJour, useRendues, marquerRendue, annulerRendue, useVerifications, marquerVerifiee, marquerSemainesAvant };
 import { Avis } from '../composants/Avis.jsx';
 import { Feuille } from '../composants/Feuille.jsx';
 import { Croix } from '../composants/icones.jsx';
@@ -19,7 +19,7 @@ import { VueHorizontale, VueVerticale } from './semaine/Vues.jsx';
 import { SaisieJour } from './semaine/SaisieJour.jsx';
 import { ChoixSemaine } from './semaine/ChoixSemaine.jsx';
 import { useAffichage } from './semaine/useOrientation.js';
-import { feuilleARendre, joursOublies } from '../calcul/rappels.js';
+import { DELAI_RAPPELS, feuilleARendre, joursOublies, rappelsPermis } from '../calcul/rappels.js';
 import { Visite } from '../composants/Visite.jsx';
 import { Assistant, assistantDemande } from '../composants/Assistant.jsx';
 
@@ -83,8 +83,10 @@ export function Semaine({ compte, donnees = FIRESTORE, apercu = {} }) {
   const [rappelsMasques, setRappelsMasques] = useState(() => new Set()); // 'oublis' | 'feuille', le temps de la séance
   const maintenant = new Date();
   const heure = `${String(maintenant.getHours()).padStart(2, '0')}:${String(maintenant.getMinutes()).padStart(2, '0')}`;
-  const oublis = joursRecents.enAttente ? [] : joursOublies({ aujourdhui, heure: apercu.heure ?? heure, jours: joursRecents, reglages });
-  const aRendre = feuilleARendre({ aujourdhui, reglages, rendues: rendues.set });
+  const dateProfil = donnees.useDateProfil(compte.id);
+  const permis = rappelsPermis(aujourdhui, dateProfil); // rien pendant la 1re semaine du profil
+  const oublis = !permis || joursRecents.enAttente ? [] : joursOublies({ aujourdhui, heure: apercu.heure ?? heure, jours: joursRecents, reglages });
+  const aRendre = permis && feuilleARendre({ aujourdhui, reglages, rendues: rendues.set });
   const masquer = (quoi) => setRappelsMasques((m) => new Set(m).add(quoi));
 
   const fermerAvis = useCallback(() => setAvis(''), []);
@@ -215,6 +217,7 @@ export function Semaine({ compte, donnees = FIRESTORE, apercu = {} }) {
         <Parametres
           reglages={reglages}
           ouverteDepart={apercu.vue}
+          debutRappels={dateProfil ? ajouterJours(dateProfil, DELAI_RAPPELS) : ''}
           enregistrer={(champs) => enregistrerReglages(compte.id, champs)}
           onRetour={() => setFenetre(null)}
           onAvis={setAvis}

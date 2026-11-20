@@ -7,6 +7,6 @@ const { version } = JSON.parse(readFileSync(new URL('./package.json', import.met
 
 export default defineConfig({
   plugins: [react()],
-  define: { __APP_VERSION__: JSON.stringify(version) },
+  define: { __APP_VERSION__: JSON.stringify(version.replace(/\.0$/, '')) }, // 1.0.0 → « 1.0 »
   server: { host: '0.0.0.0', port: 5176, strictPort: true },
 });

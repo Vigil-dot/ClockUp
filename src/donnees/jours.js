@@ -17,6 +17,7 @@ import { db } from '../firebase.js';
 import { cheminReglagesSociete, cheminReglagesUtilisateur, cheminUtilisateur } from './chemins.js';
 import { REGLAGES_PAR_DEFAUT, fusionnerReglages } from './reglages.js';
 import { estVide } from '../calcul/semaine.js';
+import { cleAujourdhui } from '../calcul/dates.js';
 
 const collectionJours = (id) => collection(db, `${cheminUtilisateur(id)}/jours`);
 
@@ -76,6 +77,24 @@ export function enregistrerReglages(id, champs) {
   setDoc(doc(db, cheminReglagesUtilisateur(id)), champs, { merge: true }).catch((e) =>
     console.warn('Réglages non enregistrés', e),
   );
+}
+
+/** Date de création du profil « AAAA-MM-JJ » ('' si inconnue, null tant qu'elle n'est pas lue). */
+export function useDateProfil(id) {
+  const [date, setDate] = useState(null);
+  useEffect(
+    () =>
+      onSnapshot(
+        doc(db, cheminUtilisateur(id)),
+        (s) => {
+          const d = s.data()?.creeLe?.toDate?.();
+          setDate(d ? cleAujourdhui(d) : '');
+        },
+        () => setDate(''),
+      ),
+    [id],
+  );
+  return date;
 }
 
 /** Réglages fusionnés : appli < société (futur) < utilisateur. */

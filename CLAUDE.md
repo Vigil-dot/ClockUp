@@ -120,6 +120,7 @@ Modèles exacts : `maquette/feuille_rh_modele.pdf` (page 1, mis à jour) et `maq
 ## Étape 5 — codée le 20/11/2026
 - **Rappels sans serveur** (choix de l'utilisateur : « Agenda + appli ») : `src/calcul/rappels.js` (`joursOublies`, `feuilleARendre`, testés), `src/export/agenda.js` (`fichierAgenda` → .ics, 2 évènements répétés avec alarme, testé), rubrique « Rappels » dans `Parametres.jsx` (bouton « Ajouter à mon agenda »), bandeau `.rappels-bandeau` dans `Semaine.jsx` (lit les 7 derniers jours). `rappelSaisie` / `rappelFeuille` activés par défaut. Aperçu : `&heure=19:00`, `&fenetre=parametres&vue=rappels`.
 - **Tuto d'installation** : `src/composants/installation.js` (détection iPhone/Android, `beforeinstallprompt` gardé dès `main.jsx`, `tutoAuLancement` : pas si installée, pas si « Ne plus afficher » en localStorage, une fois par ouverture), `src/composants/Tuto.jsx`, affiché depuis `App.jsx` au-dessus de tous les écrans ; « Revoir le tuto » dans les Paramètres (`ouvrirTuto`). Aperçu : `?apercu=connexion&tuto`.
+- 20/11/2026 : **aucun rappel pendant la 1re semaine du profil** (`rappelsPermis` + `DELAI_RAPPELS` = 7 dans `rappels.js`, testé ; date lue dans `…/utilisateurs/{id}.creeLe` par `useDateProfil` de `jours.js`). Le fichier d'agenda commence aussi à cette date (prop `debutRappels` de `Parametres`). 56 tests.
 - À tester en vrai : l'ajout à l'agenda (iPhone et Android, nécessite sans doute le https de Firebase Hosting) et l'installation.
 - 53 tests.
 
@@ -147,7 +148,7 @@ Retenus : 1 appui élastique (tous les boutons), 2 jours en cascade, 5 fenêtres
 - Vérification : 31 écrans capturés avant / après (Firefox, animations réduites) : **aucun pixel différent** ; 55 tests OK.
 
 ## Publication — 20/11/2026
-- **Publié sur Firebase Hosting : https://clockup-pointage.web.app** (version 0.1.0). Pour republier : `npm test && npm run build && firebase deploy --only hosting --project clockup-pointage` (toujours avec l'accord de l'utilisateur).
+- **Publié sur Firebase Hosting : https://clockup-pointage.web.app** (version 0.1.0, puis **version 1.0** le 20/11/2026 avec le délai des rappels ; affichée « 1.0 » : `vite.config.js` retire le « .0 » final de `package.json` 1.0.0). Pour republier : `npm test && npm run build && firebase deploy --only hosting --project clockup-pointage` (toujours avec l'accord de l'utilisateur).
 - Compte de l'utilisateur **réinitialisé** le même jour avec son accord (données, fiche `noms`, 3 comptes cachés effacés ; le projet ne contient plus aucun compte). Il recrée son profil dans l'appli publiée.
 
 - **Bug corrigé et republié le 20/11/2026** : la création de profil restait bloquée (« ça tourne sans fin ») quand l'appli était ouverte à deux endroits (onglet du navigateur + icône installée) : Firestore partage alors sa copie locale entre les deux et l'écriture attendait l'autre fenêtre, connectée avec un autre compte. Désormais `creerProfil` et `changerCodeAvecReponse` font tout dans `connexionAPart()` (`firebase.js` : app Firebase séparée, compte et base en mémoire, accès direct au serveur), puis l'appli principale se connecte **une seule fois** avec le compte final ; `lireFiche` lit aussi par cette connexion. Parcours vérifié contre le vrai Firebase avec un profil de test (supprimé).

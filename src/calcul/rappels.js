@@ -5,6 +5,16 @@ import { nomFerie } from './feries.js';
 import { creneauxHabituels, estVide } from './semaine.js';
 
 const NB_JOURS = 7; // on regarde la semaine écoulée
+export const DELAI_RAPPELS = 7; // pas de rappel pendant la 1re semaine du profil (20/11/2026)
+
+/**
+ * Les rappels commencent une semaine après la création du profil.
+ * @param creeLe date de création « AAAA-MM-JJ », '' si inconnue (rappels permis), null tant qu'elle n'est pas lue (aucun rappel)
+ */
+export function rappelsPermis(aujourdhui, creeLe) {
+  if (creeLe == null) return false;
+  return !creeLe || aujourdhui >= ajouterJours(creeLe, DELAI_RAPPELS);
+}
 
 /**
  * Jours de travail habituels restés vides, sur les 7 derniers jours (aujourd'hui compris

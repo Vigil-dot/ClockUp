@@ -348,6 +348,15 @@ test('rappels : jours oubliés (jours habituels vides, sans fériés ni repos) e
   assert.equal(feuilleARendre({ aujourdhui: '2026-11-10', reglages: R, rendues: new Set() }), false);
 });
 
+test('rappels : rien pendant la première semaine du profil', async () => {
+  const { rappelsPermis } = await import('../src/calcul/rappels.js');
+  assert.equal(rappelsPermis('2026-11-20', '2026-11-20'), false); // profil créé aujourd'hui
+  assert.equal(rappelsPermis('2026-11-26', '2026-11-20'), false); // 6 jours après
+  assert.equal(rappelsPermis('2026-11-27', '2026-11-20'), true); // une semaine après
+  assert.equal(rappelsPermis('2026-11-20', ''), true); // date inconnue : rappels normaux
+  assert.equal(rappelsPermis('2026-11-20', null), false); // pas encore lue : on attend
+});
+
 test('agenda : 2 rappels répétés (jours de travail habituels, et le 20 du mois)', async () => {
   const { fichierAgenda } = await import('../src/export/agenda.js');
   const { REGLAGES_PAR_DEFAUT: R } = await import('../src/donnees/reglages.js');

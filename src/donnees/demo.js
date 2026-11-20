@@ -46,6 +46,7 @@ export const donneesDemo = {
   },
   lireJour: async (_, cle) => jours[cle] ?? null,
   useRendues: () => useSyncExternalStore(suivre, lireRendues),
+  useDateProfil: () => '',
   marquerRendue: (_, cle, mois) => {
     renduesDemo = [...renduesDemo.filter((r) => r.cle !== cle), { cle, mois }];
     renduesCache = null;
